@@ -1,0 +1,2820 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in,headheight=12pt,footskip=29pt]{geometry}
+\usepackage{graphicx,booktabs,array,longtable}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks,bookmarksnumbered,unicode]{hyperref}
+\hypersetup{pdftitle={Power decay on the square lattice at and beyond the inverse fourth power},
+ pdfauthor={Yitzchak Shmalo},
+ pdfsubject={Rotation estimates with continuous pair interactions and a sharp recurrence criterion}}
+\pagestyle{plain}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parskip}{1.5pt plus .5pt minus .5pt}
+\setlength{\parindent}{1.3em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\J}{J_{\eps}}
+\newcommand{\A}{A_{\eps}}
+\newcommand{\tB}{t_{B,\eps}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Torus}{\mathbb T_N}
+\newcommand{\Fil}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\perpM}{P_M}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\starred}{t_*}
+\newcommand{\acct}{\frac{n-1}{\pi^2}}
+\DeclareMathAlphabet{\mathbf}{OT1}{cmr}{bx}{n}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}
+
+\newcommand{\vol}{\Lambda}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\wt}{\mathsf w}
+\newcommand{\raw}{\mathcal A}
+\newcommand{\diff}{\operatorname{osc}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cR}{\mathcal R}
+
+\title{Power decay on the square lattice at and beyond the inverse fourth power}
+\author{Yitzchak Shmalo}
+\begin{document}
+\begin{center}
+{\LARGE Power decay on the square lattice\par\vspace{3pt}at and beyond the inverse fourth power\par}
+\vspace{.9em}
+{\large Yitzchak Shmalo\footnotemark\par}
+\vspace{.32em}
+\vspace{.45em}
+{\normalsize 26 December 2026\par}
+\end{center}
+\footnotetext{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\begin{abstract}
+We prove power decay of the effect of arbitrary boundary spins on
+one spin, in total variation, for continuous rotation-invariant
+interactions of order $r^{-4}$ on the square lattice. We allow a
+uniformly bounded equicontinuous family and any spin dimension at
+least two. At distances of order $2^j$ we allow nondecreasing shell
+factors $1\le a_j\le\exp(C(1+j)^p)$ for some $0\le p<1$.
+Within this class the same bound holds if the walk defined by the
+envelope is recurrent. If it is transient, some ferromagnet below
+a constant multiple of the envelope has long-range order at low
+temperature. Beyond this growth condition we construct
+recurrent radial plane rotators with regularly varying interactions
+of index $-4$ whose correlations tend to zero arbitrarily slowly
+along a sequence. For the upper bound we average a rotation
+derivative over a random graph. The resulting variance reduction
+cancels the principal cost of a long edge.
+\end{abstract}
+
+\section{How much can a distant boundary turn a spin?}\label{sec:main}
+
+Suppose the spin at the origin has a direction preferred by the boundary
+of a large square. How fast must this preference vanish as the boundary
+recedes? The pure inverse fourth power has a divergent second moment. An estimate using the size of the interaction alone loses
+a logarithm in the cost of a rotation. There is a second obstacle if the
+interaction is continuous and very rough. One cannot even differentiate
+the Gibbs exponent.
+
+We treat both difficulties by estimating the cost \emph{after} averaging
+over an auxiliary random graph. This gives a useful test of the role
+of recurrence. For the tail $r^{-4}\log\log r$, invariance under
+rotations is classical. Replacing $\log\log r$ by
+$(\log\log r)^{1+\eps}$, $\eps>0$, already permits order at low
+temperature in the plane rotator. Ioffe, Shlosman and Velenik
+\cite[discussion after Theorem~2]{isv} record both examples,
+drawing on Pfister~\cite{pf} and Fr\"ohlich, Israel, Lieb and
+Simon~\cite{fils}, respectively. In the first case we obtain an
+algebraic rate uniform in the boundary spins. We also construct
+recurrent radial interactions for which the correlations decay
+arbitrarily slowly along a sequence.
+
+\paragraph{Earlier work at the endpoint.}
+For the ferromagnetic XY model, Fei~\cite[Theorem~1]{fei}
+proved a volume-uniform power bound on the two-point function
+under an inverse-fourth upper bound on the couplings, on finite
+sets with free boundary and on square tori. He also observed that
+this excludes a positive inverse power of the logarithm as the
+leading asymptotic in the corresponding limits. Fei uses the
+correlations to estimate the cost of a complex rotation. The real
+rotations in Section~\ref{sec:simple} control the first angular
+moment for every exterior configuration and arbitrary bond phases.
+Theorem~\ref{thm:power} treats the full one-spin law, including
+nonsmooth interactions and heavier recurrent envelopes.
+
+\newpage
+\subsection{Class of models}
+
+\leavevmode\phantomsection\label{def:lattice}
+Use $x,y\in\Z^2$, $|x|=\max(|x_1|,|x_2|)$, $d(x,y)=|x-y|$,
+and $\cB(x,R)=\{y:d(x,y)<R\}$. For a finite set $D$, $|D|$ denotes its cardinality.
+Let $n\ge2$ be an integer. The spin $s_x$ lies on the Euclidean sphere
+$\sph^{n-1}\subset\R^n$, with normalized uniform reference measure $\sigma$.
+The group $\SO(n)$ of proper rotations acts simultaneously on all indicated
+spins. We write $\log$ for the natural logarithm and $\log_2$ for
+the logarithm to base two. The symbols $\lfloor u\rfloor$ and
+$\lceil u\rceil$ round down and up, respectively.
+
+\leavevmode\phantomsection\label{def:envelope}
+Let $(a_j)_{j\ge0}$ be nondecreasing with
+$1\le a_j\le \exp(C_a(1+j)^p)$ for some $0\le p<1$ and finite $C_a$.
+For $z\ne0$ use the weight
+\begin{equation}\label{eq:envelope}
+ \wt(z)=\frac{a_{j(z)}}{(1+|z|)^4},\qquad
+ j(z)=\lfloor\log_2 |z|\rfloor .
+\end{equation}
+\leavevmode\phantomsection\label{def:oriented}
+For each unordered pair $e$ choose once and for all an orientation
+$e=(x,y)$ and write $\wt_e=\wt(y-x)$. The $F_e$ belong to a uniformly
+bounded equicontinuous family of real functions on pairs of spins,
+with $F_e(gs,gt)=F_e(s,t)$ for every $g\in\SO(n)$. The zero function
+and all multiples by scalars in $[0,1]$ may be included in the family.
+Temperature is absorbed in the functions. There is no sign assumption.
+In two components the functions can depend on the oriented angular
+difference, including arbitrary phase shifts of a fixed continuous function.
+\leavevmode\phantomsection\label{def:xyname}The ferromagnetic XY model uses nonnegative couplings times the
+cosine of the angle difference.
+
+\leavevmode\phantomsection\label{def:spec}
+In finite volume $\Lambda$ fix the spins $\xi$ on its complement.
+Write $\E$ for expectation under the probability $\Prob$
+with density proportional to
+\begin{equation}\label{eq:gibbs}
+ \exp\bigg\{\sum_{e=(x,y):\,e\cap\Lambda\ne\varnothing}
+              \wt_e F_e(s_x,s_y)\bigg\}
+ \quad\text{relative to }\prod_{x\in\Lambda}\dd\sigma(s_x).
+\end{equation}
+The sum counts every pair once. All tail
+truncations of the exponent converge uniformly at fixed volume.
+\leavevmode\phantomsection\label{def:gibbsstate}A Gibbs state on the full lattice has these finite conditional laws
+given the exterior. Existence follows by compactness and passage in
+each fixed specification, using uniform summability.
+
+\begin{theorem}[Power bound]\label{thm:power}
+Assume
+\begin{equation}\label{eq:rec}
+ \sum_{j=1}^{\infty}\frac{1}{j a_j}=\infty .
+\end{equation}
+\leavevmode\phantomsection\label{def:power}
+There are $C<\infty$ and $\eta>0$ depending only on $n$, the envelope
+and the common bound and modulus of continuity such that, whenever
+$\cB(x,R)\subset\Lambda$, $R\ge1$,
+\begin{equation}\label{eq:tv}
+ \sup_{\norm{f}_\infty\le1}
+ \left|\E f(s_x)-\int f\dd\sigma\right| \le C R^{-\eta}.
+\end{equation}
+The supremum uses all bounded measurable real functions of one spin.
+The estimate holds for every exterior configuration.
+\end{theorem}
+
+For $a_j=1$ the two-point consequence below includes the free
+ferromagnetic XY upper bound of Fei~\cite[Theorem~1]{fei}.
+Theorem~\ref{thm:power} estimates all one-spin tests under fixed
+exterior conditions. Our total variation norm is twice the supremum
+of the absolute probability difference over events. Euclidean distance
+in that example changes the weight by bounded factors, which can be
+included in the interaction functions. The result also allows holes,
+by setting the corresponding bonds to zero. Bounds uniform in the
+exterior allow us to test against a distant function of arbitrarily
+many spins.
+
+\begin{corollary}\label{cor:pairs}
+Under the hypotheses of Theorem~\ref{thm:power}, let $R\ge1$
+and let $G$ be measurable in the spins outside $\cB(x,R)$.
+In any Gibbs state, if $\norm{f}_\infty,\norm{G}_\infty\le1$,
+\begin{equation}\label{eq:mixed}
+ \left|\E\left[\left(f(s_x)-\int f\dd\sigma\right)G\right]\right|
+ \le C R^{-\eta}.
+\end{equation}
+In particular $|\E(s_x\cdot s_y)|\le n C\, d(x,y)^{-\eta}$ for $x\ne y$.
+Every Gibbs state is invariant under simultaneous proper rotations.
+\end{corollary}
+
+The first assertion follows by conditioning. Use the coordinate functions
+for the second. For a common potential with recurrent absolute couplings, the
+invariance assertion is due to Ioffe, Shlosman and Velenik~\cite[Theorem~2]{isv}.
+We prove it for the present family in Section~\ref{sec:limit}.
+A rotation-invariant function of several spins could still
+distinguish states. We make no uniqueness claim here.
+
+\begin{theorem}[Sharpness for the class]\label{thm:sharp}
+If the series in \eqref{eq:rec} converges, the envelope permits
+a translation-invariant interaction of the form
+$B J(y-x)s_x\cdot s_y$, with $0<J(z)\le C\wt(z)$ for $z\ne0$,
+and finite $B>0$, for which a translation-invariant Gibbs state has
+\begin{equation}\label{eq:lro}
+ \inf_{x,y\in\Z^2}\E(s_x\cdot s_y)>0 .
+\end{equation}
+\end{theorem}
+
+This is an existence statement. A transient envelope can also
+dominate a recurrent nearest-neighbor interaction. Section~\ref{sec:order} identifies \eqref{eq:rec} with
+recurrence of the walk with weights \eqref{eq:envelope}. In the
+transient case the sequence $b_j$ in \eqref{eq:coeff} smooths
+out jumps of $a_j$ while retaining a finite infrared integral.
+The resulting reflection-positive kernel lies below a constant
+multiple of the envelope, so a sufficiently large fixed prefactor
+gives order.
+
+
+\begin{theorem}[Arbitrarily slow decay under recurrence]\label{thm:slow}
+For every $0<\eps<1$ there is a finite $B>0$ with the following
+property. Given any positive function $\rho(R)$ tending to zero at
+infinity, there is a Euclidean radial kernel
+\begin{equation}\label{eq:slowkernel}
+ J(z)=\norm{z}_2^{-4}\,a(\norm{z}_2),\qquad
+ 1\le\frac{a(r)}{a(s)}\le(r/s)^\eps\quad (r\ge s\ge1),\qquad a(1)=1 ,
+\end{equation}
+such that the walk with step probabilities proportional to $J$ is
+recurrent. Moreover $a$ is slowly varying at infinity,
+\begin{equation}\label{eq:sv}
+ \lim_{r\to\infty}\frac{a(cr)}{a(r)}=1\quad\text{for every fixed }c>0.
+\end{equation}
+\leavevmode\phantomsection\label{def:slowlaw}
+In the planar rotator model ($n=2$) with interaction
+$B J(y-x)s_x\cdot s_y$, the infinite free two-point function
+$g(z)=\E(s_0\cdot s_z)$ tends to zero, yet for some sequence
+$R_l\to\infty$,
+\begin{equation}\label{eq:slowlower}
+ \frac{\min_{\norm{z}_2\le R_l} g(z)}{\rho(R_l)}
+       \longrightarrow\infty .
+\end{equation}
+\end{theorem}
+
+Taking $\rho(R)=1/\log(2+R)$ excludes every algebraic upper bound
+for that example. The coupling stays between two fixed powers,
+decreases in Euclidean distance and has finite first spatial moment.
+Its factor $a(2^j)$ violates the growth assumption of
+Theorem~\ref{thm:power} even though $a(r)=r^{o(1)}$. The proof uses
+the low-temperature nearest-neighbor lower bound of
+Fr\"ohlich and Spencer~\cite[Theorem~C]{fs}, the infrared bound of
+Fr\"ohlich, Simon and Spencer~\cite{fss} and the Wells comparison for
+rotators in Dario and Garban~\cite[Proposition~3.1]{dg}. The construction
+places a torus of block spins inside an ordinary square. Its total
+magnetization provides a starting bound for the next square, in
+which the rate of increase of $a$ can be lower.
+
+\subsection{The preceding bounds and the endpoint}
+
+Fisher and Jasnow~\cite{fj} bounded sums of spin correlations
+over subdomains. McBryan and Spencer~\cite{ms} obtained algebraic
+bounds in two dimensions. For the thermodynamic limit of free boxes in
+the two-dimensional radial dot-product model, Messager, Miracle-Sol\'e and Ruiz
+\cite[Theorems~1(b,c) and 2(b)]{mmr} obtained a power upper bound
+on the spin correlation for decay exponent greater than four and
+\leavevmode\phantomsection\label{def:logs}
+an upper bound of order $(\log r)^{-\lambda}$ at four. For the
+envelope $r^{-4}\prod_{k=2}^p\log^{(k)}r$, $p\ge2$, their bound
+is of order $(\log^{(p)}r)^{-\lambda}$, where $\log^{(k)}$
+denotes the $k$-fold logarithm and $\lambda>0$ may depend on the
+model and temperature. These upper bounds allow faster decay.
+
+For a common continuous invariant pair interaction, Ioffe,
+Shlosman and Velenik~\cite[Theorem~2]{isv} prove invariance of all
+Gibbs states when the walk defined by the absolute couplings is
+recurrent. Related criteria for absence of order include the range
+conditions of Bonato, Perez and Klein~\cite{bpk} for models with
+infrared bounds and Bruno's result~\cite{bru} for monotone power
+tails, including exponent four in dimension two.
+
+Gagnebin and Velenik~\cite[Theorem~1]{gv}
+prove algebraic two-point decay in every infinite-volume Gibbs
+state for their common continuous, orthogonally invariant pair
+potential with nonnegative symmetric translation-invariant couplings
+bounded by a spatial power with exponent strictly greater than four. In Section~1.4 of their paper
+they ask about the relation between algebraic decay and recurrence,
+singling out the fourth power. Theorem~\ref{thm:power} treats that
+endpoint and a family of recurrent envelopes with heavier tails.
+Theorem~\ref{thm:slow} shows why recurrence by itself cannot
+give an algebraic bound even for decreasing radial interactions.
+
+The expansion for rough interactions follows the approach of
+Ioffe, Shlosman and Velenik~\cite{isv} and Gagnebin and Velenik~\cite{gv}.
+It produces components of spins that have to turn together. In a
+sparse graph these components are typically small. The expected
+\emph{squared distance} over which even one spin has to move its
+rotation speed, however, can be infinite. The main estimate below
+accounts for the extra cost without assuming a second moment.
+
+\leavevmode\phantomsection\label{def:constants}
+We use $c,C$ for positive constants that can change between displays.
+We use $c',C'$ for further such constants and subscripts to
+indicate parameter dependence. They can depend on the data of Theorem~\ref{thm:power}.
+Write $u\lesssim v$ for $u\le Cv$ and $u\asymp v$ for both
+comparisons. Set $L(r)=a_{\lfloor\log_2\max(r,1)\rfloor}$ for $r>0$.
+We use $o(1)$ for a quantity tending to zero.
+For any $\lambda>0$ we have $L(r)\le C_\lambda r^\lambda$
+for $r\ge1$. Before using spatial estimates we will make a harmless
+enlargement to control adjacent ratios.
+
+\subsection{The main observation}
+
+The random graph is a device to represent the original spin law.
+Given the graph, rotate each component at a single speed. The derivative
+of the smooth part of the log density gives a random variable called
+the score. Only the conditional mean of this score given the spins
+appears when differentiating an observable of the spins. Taking the
+conditional mean reduces the second moment by an expected conditional
+variance.
+
+Reveal the graph one bond at a time, in order of increasing length.
+A long bond forces a change of speed on a component. There is a term
+quadratic in this change in the rotation cost. The decrease of variance
+has a term quadratic in the same change, involving the square of the
+total torque of the component. After averaging the remote spin over its
+sphere, the two leading terms cancel by a second rotation identity on
+one component. The error of this averaging is bounded by the left side
+of \eqref{eq:tv} at the scale of the bond. This is how the boundary
+dependence enters its own estimate.
+
+We first give a short, independent proof in Section~\ref{sec:simple}
+for the dot correlation of the inverse-fourth-power plane rotator.
+Sections~\ref{sec:graph}--\ref{sec:cancel} establish the cancellation
+for the full class.
+Sections~\ref{sec:tents}--\ref{sec:limit} turn it into decay by a
+sequence of rotations. Section~\ref{sec:order} gives the recurrence
+calculation and the ordered examples. Sections~\ref{sec:slow}
+and~\ref{sec:fold} construct the recurrent examples with slow decay.
+
+
+\section{The inverse fourth power for the plane rotator}\label{sec:simple}
+
+Here we give a direct proof for the ordinary dot correlation. It
+requires neither a random graph nor a change of interaction range.
+This case also illustrates the difference between a bound on the
+effect of the boundary and a bound only on correlations in a fixed
+state.
+
+\begin{proposition}\label{prop:xy}
+Let $n=2$, and take an interaction on the square lattice with
+pair log weights
+\begin{equation}\label{eq:xyonly}
+ J_{xy}\cos(\theta_x-\theta_y-\gamma_{xy}),\qquad
+ |J_{xy}|\le B(1+d(x,y))^{-4}.
+\end{equation}
+\leavevmode\phantomsection\label{def:xyball}
+Write $\iu$ for the imaginary unit.
+The angles $\gamma_{xy}$ are arbitrary, with one orientation
+chosen per pair. Uniformly in the exterior of a ball of radius $r$
+about $o$,
+$|\E e^{\iu\theta_o}|\le C r^{-\eta}$ for some $C,\eta>0$
+depending only on $B$. The same constants work for tori with
+the bound in \eqref{eq:xyonly} in the periodic maximum distance,
+for balls of radius at most one eighth of the side.
+\end{proposition}
+
+For nonnegative couplings and zero phases the resulting two-point
+upper bound on free subsets and square tori is due to
+Fei~\cite[Theorem~1]{fei}. Euclidean and maximum distances change the
+envelope constant by at most a fixed factor. A free subset can be
+embedded by adding uncoupled spins.
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:xmajor}
+Work on the lattice. Write $p_j$ for the supremum of
+$|\E e^{\iu\theta_o}|$ over all such models in the ball of radius
+$2^j$ with arbitrary exterior. It applies also to any larger volume
+by conditioning. Thus $p_j$ is nonincreasing. Put
+\begin{equation}\label{eq:xyc}
+ A_m=1+\sum_{j=0}^m p_j,\qquad
+ u_k=\max\big(2^{-k},\max_{0\le i\le k}2^{i-k}p_i\big).
+\end{equation}
+Then $u_{k+1}=\max(p_{k+1},u_k/2)\le u_k$.
+
+\leavevmode\phantomsection\label{def:xtent}
+For integers $k+H\le l$ with $H\ge2$, let $\psi_m$ be one up to
+radius $2^m$, zero from radius $2^{m+1}$ on, and linear in distance
+in between. Use speeds $\phi=\sum_{m=k+H}^l c_m\psi_m$ with
+nonnegative coefficients summing to one, inside the ball of radius
+$2^{l+4}$. Denote differentiation in these angular directions by
+$\partial_\phi$ and the exponent of the density by $V$. Two
+integrations by parts on the circles give, with $Z=-\partial_\phi V$,
+\begin{equation}\label{eq:xid}
+ \iu\E e^{\iu\theta_o}=\E(e^{\iu\theta_o} Z),\qquad
+ \E Z^2=-\E\partial_\phi^2 V
+ \le C\sum_{m=k+H}^l c_m^2 A_m .
+\end{equation}
+
+For the inequality, consider a pair in spatial shell $j$, meeting
+the support of the smaller tent in a term $m\le m'$. When $j\le m$,
+the endpoint there has a free ball of radius $2^j$ excluding its
+partner. Conditioning outside that ball bounds the absolute
+\emph{expected} cosine by $p_j$, including any phase.
+There are at most $C4^{m+j}$ pairs, the weight is at most
+$B2^{-4j}$ and each tent difference is at most the distance
+divided by the tent radius. Thus these shells cost at most
+$C 2^{m-m'}\sum_{j\le m}p_j$. When $j>m$ bound the first
+difference by one and the expected cosine by one. This gives
+$C 2^{m-m'}2^{m-j}$ per shell. Sum in $j$ and then in $m,m'$,
+using $A_m\le\sqrt{A_m A_{m'}}$ and the summability of
+$2^{-|m-m'|}$. The finite-volume series can be differentiated
+termwise by the uniform row bound.
+
+\leavevmode\phantomsection\label{def:xcut}
+Let $Z^{(i)}$ omit all terms incident to the ball of radius $2^i$,
+$0\le i\le k$. A missing term is zero unless its other endpoint
+lies outside the plateau of radius $2^{k+H}$. Hence
+\[
+ |Z-Z^{(i)}|\le C4^{i-k-H}.
+\]
+In the first identity of \eqref{eq:xid} first use $Z^{(k)}$,
+then the differences $Z^{(i)}-Z^{(i+1)}$ for $i<k$ and finally
+$Z-Z^{(0)}$. Each difference is measurable outside the smaller
+ball. Conditioning, taking absolute values and using
+$p_i\le 2^{k-i}u_k$ gives
+\begin{align*}
+ p_{l+4}
+ &\le p_k\bigg(C\Big(\sum_m c_m^2 A_m\Big)^{1/2}
+                 +C4^{-H}\bigg)
+     +C4^{-H}\bigg(\sum_{i<k}4^{i-k}p_i+4^{-k}\bigg)\\
+ &\le C u_k\left(\Big(\sum_{m=k+H}^l A_m^{-1}\Big)^{-1/2}
+                     +4^{-H}\right),
+\end{align*}
+where the last line uses $c_m$ proportional to $1/A_m$.
+
+\leavevmode\phantomsection\label{def:xstop}
+Fix $H$ and a threshold $D$ large enough that
+$\sum_{m=k+H}^l 1/A_m\ge D$ implies $p_{l+4}\le u_k/2$ and
+hence $u_{l+4}\le u_k/2$. Starting at $k=0$ take the first such
+$l$ and restart at $l+4$. Each step exists since $A_m\le m+2$.
+On the full step, including its margins,
+$\sum_{j=k}^{l+3}p_j/A_j\le (D+H+4)u_k$.
+Summing steps gives $\sum_j p_j/A_j<\infty$. Therefore $A_j$
+stays bounded, since $\log(A_j/A_{j-1})\le2p_j/A_j$ for $j\ge1$.
+Every step now has bounded length and $p_j$ decays geometrically.
+This proves the lattice assertion.
+
+For the torus center a fundamental square at the observation site
+and condition outside the ball. In these coordinates any pair touching
+the ball has ordinary distance at most twice its periodic distance.
+The conditional model is a lattice model of the same form with
+$B$ enlarged by at most $16$ and all missing bonds set to zero.
+Use this enlarged constant in the uniform conclusion.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:xyperiodic}
+Conditioning away from the second spin gives the same power bound
+on the dot correlation. In particular if $M_N$ is the mean spin
+on the square torus of side $N$, then
+$\E\norm{M_N}_2^2\le C N^{-\eta'}$ for any
+$0<\eta'<\min(2,\eta)$, by summing the pair bound.
+\leavevmode\phantomsection\label{def:prediction}
+Pan, Fan and Deng~\cite[Eq.~(5) and Table~I]{pan} predict
+$C(r)\sim(\log r)^{-\eta_\ell}$ with $\eta_\ell>0$ in the
+low-temperature phase of the compact inverse-fourth-power rotator.
+At fixed finite couplings a lower bound of that order for all
+large distances is incompatible with Proposition~\ref{prop:xy}.
+Fei~\cite[pp.~1--2]{fei} already drew this conclusion for the
+ferromagnetic model in free and periodic limits. The conclusion allows an additional
+nearest-neighbor interaction and either shortest-image or fully
+periodized inverse fourth powers. In the latter case sum the other
+images using $\sum_{z\ne0}|z|^{-4}<\infty$. \leavevmode\phantomsection\label{def:normalization}In
+\cite[Eqs.~(28)--(30)]{pan} the non-nearest bonds have row sum
+$4J_{\rm LR}$ and the nearest-neighbor coupling is separate.
+In \cite[Eq.~(35)]{pan} the row sum is $4$ including the nearest
+neighbors. Both normalizing factors are bounded uniformly for
+large side lengths, since the diagonal neighbors alone contribute
+a fixed positive amount to the unnormalized sum. The power bound
+does not determine the scale at which a logarithmic fit to
+finite systems would fail.
+
+\leavevmode\phantomsection\label{def:decayexp}
+For interactions $r^{-2-\sigma}$, simulations of Yao et al.~\cite{yao}
+suggest a positive limiting correlation even at
+$\sigma=2$. This too is excluded at fixed finite coupling.
+The field theory of Giachetti et al.~\cite{gtrd} predicts both
+algebraic and ordered phases for intermediate exponents.
+Walther, Willsher and Knolle~\cite{wwk} predict persistence of the
+Berezinskii--Kosterlitz--Thouless transition for all decay
+exponents, whereas Giachetti's screening calculation~\cite{gia}
+requires $\sigma>7/4$ for a locally stable interval of
+quasi-long-range order. The upper bound alone does not identify
+a transition. A nonzero $p$-fold field as in Pan, Ding and
+Deng~\cite{pdd} breaks the continuous rotation symmetry used here.
+
+\section{The auxiliary graph and a rotation identity}\label{sec:graph}
+
+\leavevmode\phantomsection\label{def:frozen}
+Work first with finitely many sites, including any fixed exterior spins
+incident to nonzero bonds. We call these exterior sites frozen. Pairs
+with both endpoints frozen can be omitted. With this convention
+$\Lambda$ always denotes the set of fluctuating sites.
+
+\leavevmode\phantomsection\label{def:regular}
+For the proof of Theorem~\ref{thm:power} we may assume
+$a_{j+1}\le 2^{1/4}a_j$. Indeed replace $a_j$ by
+\begin{equation}\label{eq:regular}
+ \widetilde a_j=\sup_{l\ge j} 2^{-(l-j)/4}a_l .
+\end{equation}
+This majorant is nondecreasing. The omitted term $a_j$ at the next
+index is at most $a_{j+1}$, and all retained contributions increase.
+It satisfies the ratio condition and is at most $C a_{2j}$. For
+$l\le 2j$ use monotonicity, and for $l>2j$ use the uniform bound on
+$\exp(C_a(1+l)^p) 2^{-l/8}$. After increasing $C_a$ this majorant obeys the
+same growth assumption. The series \eqref{eq:rec} still diverges by
+grouping consecutive terms. Each pair function is multiplied by a
+number in $[0,1]$. The proof may therefore be carried out from the
+start with this enlarged envelope, keeping the notation $a_j$.
+
+\subsection{Separating a smooth part}
+
+\leavevmode\phantomsection\label{def:split}
+Choose $\alpha>0$ so small that $\mu=\alpha\sum_{z\ne0}\wt(z)<1$.
+Decompose the \emph{logarithm} of a pair weight as
+\begin{equation}\label{eq:split}
+ \wt_e F_e=H_e+v_e,\qquad 0\le v_e\le\alpha\wt_e .
+\end{equation}
+Both terms are invariant under simultaneous rotations, and $H_e$
+is smooth with all first and second coordinate rotation derivatives
+bounded in absolute value by $C\wt_e$. Indeed the family is totally
+bounded in the uniform norm by equicontinuity and compactness.
+Approximate with a finite list of smooth functions to within
+$\alpha/2$, average each over the group and subtract $\alpha/2$
+before multiplication by $\wt_e$. For a missing bond take both
+terms zero. \leavevmode\phantomsection\label{def:smoothsum}We set $H=\sum_e H_e$.
+
+\leavevmode\phantomsection\label{def:open}
+Expand $\exp(v_e)=1+(\exp(v_e)-1)$ and introduce the random set
+$A$ of bonds taking the second factor. We call them open. The
+marginal on spins is unchanged. Given the spins the open indicators
+are independent Bernoulli variables with parameters
+\begin{equation}\label{eq:prob}
+ p_e=1-e^{-v_e}\le\alpha\wt_e.
+\end{equation}
+\leavevmode\phantomsection\label{def:marks}
+We can use independent uniform marks in $[0,1]$, independent of all
+spins, opening $e$ when its mark is less than $p_e$. Use $\E_A$
+for averaging the graph at fixed spins. Conversely, given the graph
+the density on spins is proportional to
+\begin{equation}\label{eq:graphlaw}
+ \exp(H)\prod_{e\in A}\big(\exp(v_e)-1\big).
+\end{equation}
+\leavevmode\phantomsection\label{def:anchor}
+The product is invariant if each component rotates as a unit and
+components meeting frozen sites are kept fixed. We call a component
+meeting a frozen site anchored and any other component free.
+
+\subsection{Speeds that preserve the remainder}
+
+\leavevmode\phantomsection\label{def:speed}
+Start with a deterministic real array $\phi$ supported on $\Lambda$,
+extended by zero to the whole lattice. Inspect the bonds in order of
+increasing distance, breaking ties in any fixed order. Each site starts
+at speed $\phi_i$. If an open bond $e=(x,y)$ merges two components,
+the component of $x$ takes the current speed of the component of $y$.
+When the first component is anchored use the reverse assignment.
+Anchored components thus have speed zero throughout. A closed bond or
+one within a component has no effect. Denote the final speeds by $t_i$.
+At every stage the speed of a site is the initial value at a representative
+of its current component, which may be a frozen site.
+
+
+\leavevmode\phantomsection\label{def:score}
+Let $T$ generate a coordinate-plane rotation $e^{\theta T}$ by angle
+$\theta$. Write $\partial_i$ for the derivative rotating site $i$ alone
+and $\partial_u=\sum_i u_i\partial_i$ for deterministic speeds $u$.
+For the smooth exponent define the site torques and the symmetric form
+\begin{equation}\label{eq:form}
+ b_i=-\partial_i H,\qquad
+ Q(u,v)=-\partial_u\partial_v H
+       =\sum_{e=(i,j)} q_e(u_i-u_j)(v_i-v_j),
+ \qquad q_e=-\partial_i^2 H_e .
+\end{equation}
+Formal derivatives at frozen sites are taken before evaluation there.
+Each pair depends on the two angles only through their difference,
+which gives the last equality. We have $|b_i|\le C$,
+$|q_e|\le C\wt_e$. Neither the form nor its summands are required
+to be nonnegative at fixed spins.
+
+\leavevmode\phantomsection\label{def:average}
+Put
+\begin{equation}\label{eq:score}
+ S=\sum_i b_i t_i,\qquad Z=\E_A S,\qquad \tau_i=\E_A t_i .
+\end{equation}
+We call $S$ the rotation score and $Z$ its conditional mean.
+
+\begin{lemma}\label{lem:score}
+For any smooth function $F$ of the spins,
+\begin{align}
+ \E\sum_i\tau_i\partial_i F&=\E FZ,\label{eq:first}\\
+ \E Z^2&=\E Q(t,t)-\E\var_A(S).\label{eq:second}
+\end{align}
+Here $\var_A$ denotes variance over the open bonds at fixed spins.
+\end{lemma}
+\begin{proof}
+Fix the open set. The change of variables by rotations of speeds $t$
+preserves the product of reference probabilities and the last product
+in \eqref{eq:graphlaw}. Thus the conditional integral of
+$\partial_t F-FS$ vanishes. This gives \eqref{eq:first} on averaging.
+Use $F=S$ at fixed graph to obtain $\E S^2=\E Q(t,t)$, since
+$\partial_t S=Q(t,t)$. Subtract the expected conditional variance.
+The proof allows zeros of the rough factors, since they were held
+fixed by the transformation.
+\end{proof}
+
+A second use of this argument will be important. For a set of sites
+$D$ write
+\begin{equation}\label{eq:setform}
+ b(D)=\sum_{i\in D} b_i,\qquad
+ Q(D)=Q(\one_D,\one_D),\qquad W(D)=Q(D)-b(D)^2 .
+\end{equation}
+\leavevmode\phantomsection\label{def:indicator}
+We use $\one_D$ for the indicator of $D$ and $\one$ with an event
+as subscript for its indicator. Given the graph, take $D$
+to be the \emph{final} component of a prescribed site, or the empty
+set if that component is anchored. Then
+\begin{equation}\label{eq:component}
+ \E[W(D)\mid A]=0 .
+\end{equation}
+This identity need not hold for a component just before a given
+edge is examined. We will estimate that difference.
+
+\section{Component bounds and translation sums}\label{sec:component}
+
+The length of a bond enters twice in the argument. Some estimates
+require only a first moment of component radius. Others require a
+second moment up to the length of the bond currently being examined.
+We record the two cases separately.
+
+\subsection{Domination by independent bonds}
+
+\leavevmode\phantomsection\label{def:domgraph}
+Open each possible lattice bond of displacement $z$ independently
+with probability $\alpha\wt(z)$. With the same marks as before,
+this graph contains every open bond. Let $\mathcal C_x$ denote its
+component of $x$, with size $N_x$ and radius
+$L_x=\max_{i\in\mathcal C_x}d(x,i)$. We use the same symbols when the
+dominating graph is restricted to a specified subset of bonds. The
+symbol $L_x$ for a random radius is distinct from the deterministic
+function $L(r)$ of Section~\ref{sec:main}.
+
+\begin{lemma}\label{lem:tails}
+For each fixed nonnegative integer $h$ and $r\ge1$,
+\begin{equation}\label{eq:tail}
+ \E N_x^h\le C_h,\qquad
+ \E [N_x^h\one_{\{L_x\ge r\}}]\le C_h r^{-2} L(r).
+\end{equation}
+In particular $\E N_x^h L_x\le C_h$. When only bonds of length at most
+$r$ are used, $\E N_x^h L_x^2\le C_h r$.
+The estimates hold also for the sum of sizes and the larger radius
+of the components of two prescribed sites.
+\end{lemma}
+\begin{proof}
+Explore from one site. At each vertex the number of newly found sites
+is dominated by the sum of independent Bernoulli variables with parameters
+$\alpha\wt(z)$ over $z\ne0$. Complete the fresh trials with independent
+\leavevmode\phantomsection\label{def:branch}
+trials for displacements already examined. The generating function $g$
+of this dominating number is finite on $[1,\infty)$ and $g'(1)=\mu<1$.
+Take $s>1$ close enough to one and $t>1$ with $t g(s)\le s$.
+The branching process with these offspring has total progeny with
+finite $t$-moment in the exponential sense, by truncating in generations
+and iterating $u\mapsto t g(u)$ from $1$. The exploration has the same
+bound. Given a specified open simple path of length $m$, start from
+its $m+1$ sites to get a bound $C_h(m+1)^h$ on the conditional size
+moment.
+
+If the radius reaches $r$, some such path from $x$ contains a jump of
+size at least $r/m$. For $u\ge1$ the absolute tail satisfies
+\begin{equation}\label{eq:row}
+ \sum_{|z|\ge u}\wt(z)\le C u^{-2} L(u),\qquad
+ \sum_{z\ne0}|z|\wt(z)<\infty .
+\end{equation}
+For the first bound sum dyadic shells from the shell of $u$,
+using $a_{j+i}\le 2^{i/4}a_j$ by \eqref{eq:regular}.
+For the second use $L(r)\le C r^{1/2}$. The sum of open-path probabilities
+at fixed $m$ is therefore at most $C m^3 r^{-2} L(r)\mu^{m-1}$.
+Indeed, choose the large increment and sum all others freely.
+For $r/m<1$ the same bound follows by using the total row mass for
+the large increment. Multiplying by the conditional size moment and
+summing in $m$ gives \eqref{eq:tail}. Summing the tail in $r$ gives
+the first radius moment. In the truncated graph use $L_x\le rN_x$
+for the second one.
+
+For two prescribed sites, expose the first component. If they coincide
+in one component its radius about either site is at most twice its
+radius about the first. Otherwise the graph remaining outside is
+independent on the unexposed bonds, with any exposed crossing bonds
+closed. The same bounds apply to the second exploration. Expanding
+the power of the sum of sizes and using the union of the two tail
+events proves the assertion.
+\end{proof}
+
+
+\subsection{An estimate that does not use stationarity}
+
+\leavevmode\phantomsection\label{def:energy}
+Use the nearest-neighbor quadratic form
+$\cD=\sum_{\{i,j\}:\,\norm{i-j}_1=1}(\phi_i-\phi_j)^2$,
+where $\norm{z}_1=|z_1|+|z_2|$.
+For fixed displacements $u,v$,
+\begin{equation}\label{eq:translate}
+ \sum_{x\in\Z^2} |\phi_{x+u}-\phi_{x+v}|^2
+       \le 4 |u-v|^2\cD .
+\end{equation}
+Indeed, translate a nearest-neighbor path of length at most $2|u-v|$
+and use Cauchy--Schwarz, then sum in $x$. For a product of two
+absolute differences the corresponding sum is bounded by $4\cD$
+times the product of the two maximum distances.
+
+Here is how we use \eqref{eq:translate} for random representatives.
+Fix an ordered displacement $z=y-x$ and sum over the possible first
+sites $x$. For each translate couple the conditional graph to the
+dominating graph in coordinates relative to $x$. We can first
+bound absolute values by summing over \emph{all} possible representatives
+in the dominating components. Their locations relative to $x$ are
+then functions of a graph whose distribution is independent of $x$.
+Use the same dominating graph in these translated majorants and put
+the sum over $x$ inside its expectation. Formula \eqref{eq:translate}
+applies for each choice of representatives separately. The only
+price for the choices is a power of component size. We may retain
+an exceptional event if it is enlarged to one in that same dominating
+graph.
+
+\leavevmode\phantomsection\label{def:earlier}
+For example, write $t_i^-$ for the speed before a bond of length $r$
+is examined. For the earlier components use all dominating edges of
+length at most $r$. With the first site translated to $0$ we have
+\begin{equation}\label{eq:sample}
+ \sum_x \E |t_x^--\phi_x|^2
+ \le \E\sum_{u\in\mathcal C_0}\sum_x|\phi_{x+u}-\phi_x|^2
+ \le 4\cD\,\E N_0 L_0^2\le C r\cD .
+\end{equation}
+Here the first sum is over the translates for which the specified
+oriented bond is present, and the second can be extended to all sites.
+This proof never translates the spin law. It works even if the
+tie-breaking order and the set of frozen sites have no spatial symmetry.
+
+
+\section{What is saved by conditioning on the spins?}\label{sec:cost}
+
+\leavevmode\phantomsection\label{def:internal}
+Call $e=(x,y)$ of length $r=d(x,y)$ internal if
+$\dist(x,\Lambda^c),\dist(y,\Lambda^c)\ge4r$, where $\dist$ uses $d$.
+Write $\mathcal I$ for the set of internal bonds. Denote by $B_e$
+the open component of $x$ just before examining $e$ and put
+$\delta_e=\phi_y-\phi_x$. It is important in what follows that
+$\delta_e$ uses the \emph{initial} speeds. In expressions such as
+$\E[p_e W(B_e)]$ we average over both spins and graph.
+
+\begin{proposition}\label{prop:cost}
+There is a constant independent of the volume and initial speeds such that
+\begin{align}
+ \E Z^2\le {}&\E Q(\phi,\phi)+ C\cD
+          + C\sum_{e\notin\mathcal I}\wt_e\delta_e^2\notag\\
+             &+\sum_{e\in\mathcal I}\delta_e^2\,\E[p_e W(B_e)] .
+ \label{eq:cost}
+\end{align}
+\end{proposition}
+
+The coefficient one on the last expectation is a consequence of keeping
+the same leading term in two different computations. We give estimates
+for their errors at a fixed displacement $z$. We always sum over the
+translates of $e=(x,x+z)$ in the indicated set of bonds. In this
+section $r=|z|$.
+
+\subsection{The change in the quadratic form}
+
+\leavevmode\phantomsection\label{def:change}
+Let $h_e$ be the vector added to $t^-$ if $e$ opens. Given the spins
+and the earlier bonds, the conditional mean of the change of the form is
+\begin{equation}\label{eq:increment}
+ p_e\big(2Q(t^-,h_e)+Q(h_e,h_e)\big).
+\end{equation}
+The increment $h_e$ vanishes or is constant on one earlier component
+and zero elsewhere. For two anchored components we set it to zero.
+\leavevmode\phantomsection\label{def:radii}
+Let $M$ be the sum of the sizes of the two dominating components at
+$0,z$ using bonds of length at most $r$, and $L_*$ the larger of their
+radii. Below $d_*$ denotes a fixed moment order, increased as necessary.
+All uses involve just finitely many choices of representatives and sites.
+
+We claim
+\begin{equation}\label{eq:cross}
+ \sum_x \E[p_e|Q(t^-,h_e)|]\le C \wt(z) r\cD .
+\end{equation}
+In fact the size of the jump is a speed difference between representatives
+of the two components. It costs at most $r+2L_*$ in path length in
+\eqref{eq:translate}, with at most $M^2$ choices. A smooth bond contributing
+to the mixed form must have a site $i$ in one of the two components.
+For its other site $j$, the difference of the two earlier speeds has
+path length at most $2L_*+|i-j|+L_j$ with at most $M N_j$ choices.
+Here $L_j,N_j$ use the dominating graph at cutoff $r$. If $j$ is in
+the union, bound $L_j$ by $2L_*$ and $N_j$ by $M$. Otherwise, after
+exposing the two dominating components, the remaining moments of $N_j$
+and $N_j L_j$ are uniformly bounded by Lemma~\ref{lem:tails}.
+Apply the product version of \eqref{eq:translate} first, and then
+sum over $j$ using \eqref{eq:row}. We get the upper bound
+\[
+ C\wt(z)\cD\,\E\big[M^{d_*}(r+L_*)(1+L_*)\big]\le C\wt(z)r\cD ,
+\]
+where the term with $L_*^2$ uses the truncated second moment.
+This proves \eqref{eq:cross}.
+
+For internal bonds we next claim
+\begin{equation}\label{eq:square}
+ \sum_{x:\,e\in\mathcal I}
+ \E\big[p_e |Q(h_e,h_e)-\delta_e^2 Q(B_e)|\big]
+ \le C\wt(z)r\cD .
+\end{equation}
+When the two earlier components differ and $B_e$ is unanchored,
+$h_e=(t_y^--t_x^-)\one_{B_e}$. The difference between its scalar
+coefficient and $\delta_e$ is a sum of two within-component differences.
+Factor the difference of squares. The product of path lengths costs
+at most $C L_*(r+L_*)$, and $|Q(B_e)|\le CM$. The same moments as
+above give the asserted bound. In the remaining cases the two sites
+were already connected or the first component was anchored. In either
+case $L_*\ge r$. The cost in path lengths, with all multiplicities, is
+bounded in expectation by
+\[
+ C\E\big[M^{d_*}(r+L_*)^2\one_{\{L_*\ge r\}}\big]\le C r .
+\]
+Use $L(r)\le Cr$ for the term with $r^2$ and the truncated moment
+for the term with $L_*^2$.
+
+For bonds outside $\mathcal I$, either endpoint may change speed.
+In all cases the magnitude of the change is at most
+$|\delta_e|+|t_y^--\phi_y|+|t_x^--\phi_x|$. The absolute value of the
+form on the changed component is at most $CM$. Bound the square of
+this sum by three times the sum of the squares. The term from
+$\delta_e^2$ costs at most $C\wt_e\delta_e^2$ in expectation at
+that bond. The two others together cost at most $C\wt(z)r\cD$ in
+translation sum by \eqref{eq:sample} with an extra factor $M$.
+Thus, on telescoping \eqref{eq:increment} and using \eqref{eq:row},
+\begin{align}
+ \E Q(t,t)\le {}&\E Q(\phi,\phi)+C\cD+
+             C\sum_{e\notin\mathcal I}\wt_e\delta_e^2\notag\\
+             &+\sum_{e\in\mathcal I}\delta_e^2\,\E[p_e Q(B_e)] .
+ \label{eq:upperform}
+\end{align}
+
+\subsection{A matching lower bound on conditional variance}
+
+\leavevmode\phantomsection\label{def:toggle}
+Fix all spins. Reveal the independent bond decisions in the same order
+as in the speed construction. For each bond couple the two versions
+$S_e^+$ and $S_e^-$ of the final score, in which this bond is open
+and closed respectively, using identical earlier and later decisions.
+Write $\E_{>e}$ for expectation over the later decisions alone and put
+\[
+ D_e=\E_{>e}(S_e^+-S_e^-),\qquad d_e=\delta_e b(B_e).
+\]
+The successive conditional means of $S$ form a martingale. Its
+increment at $e$ equals $(\one_{\{e\in A\}}-p_e)D_e$. The increments
+are orthogonal, so
+\begin{equation}\label{eq:doob}
+ \E\var_A(S)=\sum_e\E[p_e(1-p_e)D_e^2].
+\end{equation}
+
+Keep only internal bonds and use
+\begin{equation}\label{eq:linearize}
+ D_e^2\ge 2D_e d_e-d_e^2\ge
+ d_e^2-2|d_e|\E_{>e}|S_e^+-S_e^--d_e|.
+\end{equation}
+The first difference is $(D_e-d_e)^2$. For the second inequality
+use $|D_e-d_e|\le\E_{>e}|S_e^+-S_e^--d_e|$, since $d_e$ is fixed
+given the spins and the earlier decisions.
+The advantage is that no second radius moment is required for the
+graph of \emph{later} bonds.
+
+
+\leavevmode\phantomsection\label{def:exceptional}
+Call a decision exceptional if the earlier components coincide,
+the first is anchored, or a later open edge touches either earlier
+component. On the complementary event
+\[
+ S_e^+-S_e^-=(t_y^--t_x^-)b(B_e).
+\]
+After multiplication by $|d_e|$ the error from replacing this difference
+by $d_e$ costs at most $C\cD\,\E[M^{d_*} r L_*]\le C r\cD$
+in translation sum. This uses one deterministic difference of length
+$r$ and one within-component difference.
+
+\leavevmode\phantomsection\label{def:exception}
+For the exceptional case let $M',L'$ denote the sum of sizes and the
+larger radius at $0,z$ in the full dominating graph \emph{with the
+toggled bond omitted}. We need a single exceptional event in this
+graph valid for all translates. The following construction handles
+arbitrary tie breaking. Expose all dominating bonds of length
+strictly less than $r$. Let $\mathcal X$ be the event that one of
+the two resulting components reaches radius $r$, or that some
+dominating bond of length at least $r$, other than the toggled bond,
+meets their union. Outside $\mathcal X$ the two components can
+neither have merged nor touched the frozen set, and no later open
+bond can meet them. Thus $\mathcal X$ contains every exceptional
+case for an internal translate. By \eqref{eq:tail}, independence of
+the remaining decisions and \eqref{eq:row},
+\begin{equation}\label{eq:exception}
+ \Prob(\mathcal X)\le C r^{-2} L(r).
+\end{equation}
+
+In either continuation only sites in the union of the two full
+components can be affected, and their representatives lie in this
+union. Since $|b_i|\le C$, the product of $|d_e|$ and the absolute
+error in \eqref{eq:linearize} costs at most
+\[
+ C\cD\,\E[(M')^{d_*}(r^2+r L')\one_{\mathcal X}]
+       \le C r \sqrt{L(r)}\,\cD
+\]
+in translation sum. Use Cauchy--Schwarz with \eqref{eq:exception}
+for $r^2$, and the full first radius moment for $rL'$.
+Finally $\sum_x\E[p_e^2 d_e^2]\le C\wt(z)^2 r^2\cD$
+by \eqref{eq:translate}. Both $\wt(z)r\sqrt{L(r)}$ and
+$\wt(z)^2 r^2$ are summable over $z\ne0$. We have proved
+\begin{equation}\label{eq:lowvar}
+ \E\var_A(S)\ge
+      \sum_{e\in\mathcal I}\delta_e^2\,\E[p_e b(B_e)^2]-C\cD .
+\end{equation}
+Subtract \eqref{eq:lowvar} from \eqref{eq:upperform} in
+\eqref{eq:second} to prove Proposition~\ref{prop:cost}.
+
+
+\section{Cancellation at one internal bond}\label{sec:cancel}
+
+\leavevmode\phantomsection\label{def:profile}
+For $j\ge0$ let $P_j$ be the supremum on the left of
+\eqref{eq:tv} over the entire class of finite specifications with
+$\cB(x,2^j)\subset\Lambda$, with arbitrary center $x$.
+Include all deletions and all separate multiplications of the pair
+functions by scalars in $[0,1]$. It is enough to use finite lists of
+bonds, by uniform convergence at fixed volume. Also it is enough to
+use continuous tests by regularity of finite Borel measures on the
+sphere. The sequence is nonincreasing and bounded above by two. Set
+$P_j=P_0$ for $j<0$. Any conditional probability given the spins
+outside such a ball has the same bound $P_j$, by the form of the
+specification.
+
+\begin{lemma}\label{lem:cancel}
+For $e=(x,y)\in\mathcal I$ with $2^j\le r<2^{j+1}$,
+\begin{align}
+ |\E q_e|&\le C\wt_e P_{j-3},\label{eq:cancelone}\\
+ |\E[p_e W(B_e)]|&\le C\wt_e
+            \big(P_{j-3}+r^{-1}\sqrt{L(r)}\big).\label{eq:canceltwo}
+\end{align}
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:cutout}
+Let $V=\cB(y,\max(1,\lfloor r/4\rfloor))$. It contains the open
+ball of radius $2^{\max(j-3,0)}$ about $y$, with $x$ outside $V$.
+Conditional on the exterior of $V$, the law of $s_y$ is within
+$P_{j-3}$ of $\sigma$. The integral of $q_e$ in $s_y$ against $\sigma$
+is zero, since $q_e$ is also the negative second derivative at $y$.
+This proves \eqref{eq:cancelone}.
+
+\leavevmode\phantomsection\label{def:meanp}
+For the second estimate put
+$\bar p_e=\int p_e(s_x,s)\dd\sigma(s)$. This number is independent
+of $s_x$ by invariance and transitivity. We first show
+\begin{equation}\label{eq:replace}
+ \big|\E[(p_e-\bar p_e)W(B_e)]\big|
+ \le C\wt_e\big(P_{j-3}+r^{-1}\sqrt{L(r)}\big).
+\end{equation}
+The expression multiplying $p_e-\bar p_e$ may depend on spins in $V$
+both through the smooth derivatives and through the bond decisions.
+We remove these two dependences before conditioning.
+
+
+\leavevmode\phantomsection\label{def:cutform}
+Compute the earlier component of $x$ using only sites outside $V$,
+with the original marks on the remaining bonds. Evaluate $W$ on
+that component with smooth bonds incident to $V$ omitted. Call the
+result $W^{(V)}$. We work with the original spin probability throughout.
+On the event $L_x<r/2$ in the full dominating graph, the component
+has not changed. The omitted torque and form have total absolute
+value at most $C N_x r^{-2} L(r)$ by \eqref{eq:row}. In squaring the
+torque use $|b(B_e)|\le C N_x$, which also holds after the omission.
+On the complementary event both expressions are bounded by $C N_x^2$.
+Lemma~\ref{lem:tails} gives
+\[
+ \E|W(B_e)-W^{(V)}|\le C r^{-2}L(r),
+ \qquad \E |W^{(V)}|\le C .
+\]
+All such bounds allow changed constants for bounded $r$.
+
+Condition on the spins outside $V$ and the independent marks there.
+The new expression is measurable with respect to this information.
+The marks add no information about $s_y$. Thus the conditional mean
+of $p_e-\bar p_e$ has absolute value at most $C\wt_e P_{j-3}$.
+Restoring $W(B_e)$ costs at most $C\wt_e r^{-2}L(r)$, proving
+\eqref{eq:replace}.
+
+It remains to bound $\bar p_e\E W(B_e)$. Replace $B_e$ by the final
+component of $x$, taking the empty set if it is anchored. A change
+requires that $B_e$ already reaches the exterior or that a bond of
+length at least $r$, including possibly $e$, opens at $B_e$ at this
+or a later step. The former has probability at most $C r^{-2}L(r)$
+by \eqref{eq:tail}. For the latter, given the spins and the earlier
+decisions, the conditional probability is at most
+$C|B_e|r^{-2}L(r)$ by \eqref{eq:row}. The uniform size moments
+and Cauchy--Schwarz bound the resulting change in expectation by
+$C r^{-1}\sqrt{L(r)}$. For the final component the expectation is
+zero by \eqref{eq:component}. This proves \eqref{eq:canceltwo}.
+\end{proof}
+
+The proof used the invariance of the conditional rough factors twice.
+Their derivatives were never taken. In particular, very many angular
+oscillations of small amplitude are allowed within the common modulus
+of continuity.
+
+\begin{corollary}\label{cor:energy}
+For every choice of the initial speeds,
+\begin{align}
+ \E Z^2 \le C\cD &+ C\sum_{e\notin\mathcal I}\wt_e\delta_e^2\notag\\
+ &+C\sum_{j\ge0} P_{j-3}
+     \sum_{e:\,2^j\le r<2^{j+1}}\wt_e\delta_e^2 .
+ \label{eq:radial}
+\end{align}
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:cancel} in \eqref{eq:cost}. On the other bonds
+use $|q_e|\le C\wt_e$. Formula \eqref{eq:translate} absorbs the term
+with $r^{-1}\sqrt{L(r)}$ into $C\cD$ since
+$\sum_{z\ne0}|z|\wt(z)\sqrt{L(|z|)}<\infty$.
+\end{proof}
+
+
+\section{Rotations supported on several scales}\label{sec:tents}
+
+\subsection{Combining the costs}
+
+\leavevmode\phantomsection\label{def:tent}
+Choose a center $o$. For an integer $m\ge0$ let the tent $\psi_m$
+be one for $d(o,x)\le 2^m$, zero for $d(o,x)\ge 2^{m+1}$ and linear
+in the distance between these radii. We use the speeds and numbers
+\begin{equation}\label{eq:tent}
+ \phi=\sum_{m=m_0}^{l} c_m\psi_m,\qquad
+ c_m\ge0,\quad\sum_{m=m_0}^l c_m=1,\qquad
+ \raw_m=1+\sum_{j=0}^m a_jP_j .
+\end{equation}
+\leavevmode\phantomsection\label{def:margin}
+Here $c_m$ is indexed by the integers from $m_0$ to $l$, with $0\le m_0\le l$.
+For now assume $\cB(o,2^{l+5+d_0})\subset\Lambda$ with $d_0\ge0$
+an integer.
+
+
+\begin{lemma}\label{lem:tent}
+The conditional mean score satisfies
+\begin{equation}\label{eq:tentbound}
+ \E Z^2\le C\sum_{m=m_0}^l c_m^2
+            \big(\raw_m+4^{-d_0}a_{l+d_0}\big).
+\end{equation}
+The second term in parentheses may be dropped if all bonds have
+length at most $2^{m_0}/16$.
+\end{lemma}
+
+\begin{proof}
+In the last term of \eqref{eq:radial} expand the square. For
+$m\le m'$ there are at most $C4^{m+j}$ pairs in shell $j$
+meeting the support of the smaller tent. The two absolute differences
+are bounded by $\min(1,2^{j+1-m})$ and $\min(1,2^{j+1-m'})$.
+Multiplication by the shell bound on $\wt$ gives a mixed term
+before the factor $P_{j-3}$ of at most
+\begin{equation}\label{eq:mixedtent}
+ C a_j 2^{m-m'}
+ \begin{cases}
+ 1 & j\le m,\\
+ 2^{-(j-m)} & j>m .
+ \end{cases}
+\end{equation}
+\leavevmode\phantomsection\label{def:shiftedprofile}
+For $j\le m$ use $a_j\le C a_{j-3}$ when $j\ge3$.
+For $j>m$ use $P_{j-3}\le P_{m-3}$ and
+$a_j2^{-(j-m)}\le a_m 2^{-3(j-m)/4}$. Thus the sum with $P_{j-3}$
+is at most $C 2^{m-m'}\raw_m$. The nearest-neighbor energy has mixed
+term at most $C 2^{m-m'}$ by the same count. Using
+$\raw_m\le\sqrt{\raw_m\raw_{m'}}$ for $m\le m'$ and the summable
+sequence $2^{-|m-m'|}$ gives a bound $C\sum_m c_m^2\raw_m$.
+Equivalently, apply $2uv\le u^2+v^2$ to
+$u=c_m\sqrt{\raw_m}$ and $v=c_{m'}\sqrt{\raw_{m'}}$.
+
+A noninternal bond with nonzero difference touches the support of
+$\phi$ and must have length at least $c2^{l+d_0}$. Indeed a site
+in the support has distance at least $2^{l+5+d_0}-2^{l+1}$ from
+the exterior, and this must be less than $5r$. Such bonds are absent
+under the stated cutoff. In general their cost is bounded using
+\eqref{eq:row} by
+\[
+ C4^{-(l+d_0)}a_{l+d_0} \sum_x \phi_x^2
+ \le C4^{-d_0}a_{l+d_0}\sum_m c_m^2 .
+\]
+\leavevmode\phantomsection\label{def:ell}
+Here $\ell^2$ uses counting measure on the lattice, so
+$\norm{\psi_m}_{\ell^2}\le C 2^m$ by support size, and
+$(\sum_m c_m2^m)^2\le C4^l\sum_m c_m^2$. This proves the claim.
+\end{proof}
+
+\subsection{Excising a central ball}
+
+The score $Z$ need not be independent of the center spin. We construct
+nearby functions measurable outside successively smaller balls. A
+uniform bound at every radius will let us estimate errors relative to
+a boundary effect which might itself be very small.
+
+\leavevmode\phantomsection\label{def:local}
+Suppose $0\le\phi\le1$ and $\phi_i=1$ for $d(o,i)\le R$ with
+$R\ge4$. Assume this closed ball is free. For $1\le u\le R/4$
+let $Z_u$ be the conditional mean score computed on deleting the sites
+of $\cB(o,u)$ and all their incident bonds. Retain the order, spins
+and initial speeds off the ball. Thus $Z_u$ is a function of the
+exterior spins only. Define $\ell_R=L(R)$ in general, and $\ell_R=1$
+when all bonds have length at most $R/16$.
+
+\begin{lemma}\label{lem:local}
+Uniformly at every spin configuration,
+\begin{equation}\label{eq:local}
+ \max_{d(o,i)\le R/2}|1-\tau_i|\le C R^{-2}\ell_R,\qquad
+ |Z-Z_u|\le C u^2 R^{-2}\ell_R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The speed of a site in the smaller half of the plateau equals one
+unless its component reaches distance $R/2$ from that site.
+By \eqref{eq:tail} the probability is at most $CR^{-2}L(R)$.
+For the score couple both graphs by the same marks. Write the
+unaveraged score as a sum over smooth bonds of $-\partial_i H_e$
+times the speed difference, for $e=(i,j)$. Terms incident to a
+removed site $i$ cost in conditional absolute mean at most
+$C R^{-2}L(R)$ per such site. Indeed a partner in the half plateau
+has the same speed estimate, and the total weight of all partners
+beyond it is bounded by \eqref{eq:row} with distance $R/4$.
+
+A remaining speed can change only in a full open component meeting
+the removed ball and reaching outside the plateau. A component
+wholly in the plateau always has speed one on all parts that remain.
+The conditional expected number of affected sites is therefore at most
+\[
+ \sum_{i\in\cB(o,u)}\E[N_i\one_{\{L_i\ge R/2\}}]\le C u^2 R^{-2}L(R).
+\]
+Use the uniform bound on the total absolute smooth derivative at one
+site. This proves \eqref{eq:local} in the general case.
+
+With the cutoff, no direct bond from a removed site can reach outside
+the half plateau. Moreover a simple path of $m$ jumps of size at most
+$R/16$ reaching $R/2$ requires at least two jumps of length at least
+$R/(4m)$. Otherwise its length is at most $R/16+R/4$.
+Choose both positions in the path count of Lemma~\ref{lem:tails}
+and use \eqref{eq:row} at both. For $m\ge2$ this gives a bound
+$C m^6 R^{-4} L(R)^2 \mu^{m-2}$ before the size moment.
+After summation, the bound $C_h R^{-4}L(R)^2\le C_h'R^{-2}$
+holds for every needed size moment with the indicated radius event.
+This gives \eqref{eq:local} with $\ell_R=1$.
+\end{proof}
+
+
+
+\section{A contraction relative to the remaining boundary effect}\label{sec:contract}
+
+\leavevmode\phantomsection\label{def:env}
+For $k\ge0$ define
+\begin{equation}\label{eq:U}
+ U_k=\max\Big\{2^{-k},\ \max_{0\le i\le k} 2^{i-k}P_i\Big\}.
+\end{equation}
+Thus $P_k\le U_k\le2$ and $U_{k+1}=\max(U_k/2,P_{k+1})\le U_k$.
+The extra terms account for errors on scales smaller than $2^k$.
+Choose a large integer $H_0$ and set
+\begin{equation}\label{eq:h}
+ h(k)=H_0+\lceil\log_2 a_k\rceil .
+\end{equation}
+By the adjacent ratio bound,
+$4^{-h(k)}a_{k+h(k)}\le 2^{-7H_0/4}$.
+
+\begin{proposition}\label{prop:contract}
+There are fixed $H_0\ge4$ and $C_0\ge1$ such that
+\begin{equation}\label{eq:contract}
+ \sum_{m=k+h(k)}^l\frac{1}{\raw_m}\ge C_0
+ \quad\Longrightarrow\quad U_{l+6+h(l)}\le U_k/2 .
+\end{equation}
+There is also a version with shortened bonds. Suppose $m_0=k+H_0$,
+$l\ge m_0$ and $\sum_{m=m_0}^l 1/\raw_m\ge C_0$.
+For every admissible law containing the ball of radius $2^{l+5}$
+about $o$ and having bonds only of length at most $2^{m_0}/16$,
+the variation of the one-spin law at $o$ from $\sigma$ is at most
+$U_k/8$. All quantities on the right and in $\raw_m$ are defined
+using the full class.
+\end{proposition}
+
+\begin{proof}
+In the first assertion take $m_0=k+h(k)$ and $d_0=h(l)$ in
+Lemma~\ref{lem:tent}. In the second take $m_0=k+H_0$ and $d_0=0$.
+Work in any indicated volume with the required free ball. In both cases
+choose
+\begin{equation}\label{eq:choice}
+ c_m=\frac{\raw_m^{-1}}{\sum_{j=m_0}^l\raw_j^{-1}},\qquad
+ \norm{Z}_2=(\E Z^2)^{1/2}\le C C_0^{-1/2}.
+\end{equation}
+Indeed the extra term of \eqref{eq:tentbound} is bounded by one in the
+first case, and absent in the second. The main term in the energy is
+the reciprocal of the denominator in \eqref{eq:choice}.
+
+\leavevmode\phantomsection\label{def:small}
+Set $R=2^{m_0}$ and $\omega=4^{k-m_0}\ell_R\le 2^{-7H_0/4}$.
+Take a continuous function $G_0$ of one spin with $|G_0|\le1$
+and $\int G_0\dd\sigma=0$. In the following expectation its argument
+is $s_o$. We claim
+\begin{align}
+ |\E G_0 Z|
+ &\le P_k\big(\norm{Z}_2+C\omega\big)
+     + C\omega\sum_{i=0}^{k-1}4^{i-k}P_i+C\omega 4^{-k}\notag\\
+ &\le \big(\norm{Z}_2+C'\omega\big)U_k .
+ \label{eq:localinner}
+\end{align}
+\leavevmode\phantomsection\label{def:telescoping}
+For the term with $Z_{2^k}$ condition outside $\cB(o,2^k)$ and
+use $\E |Z_{2^k}|\le\norm{Z}_2+C\omega$ by \eqref{eq:local}.
+For $Z_{2^i}-Z_{2^{i+1}}$ condition outside $\cB(o,2^i)$.
+The difference is measurable there and bounded by $C\omega 4^{i-k}$.
+Finally use \eqref{eq:local} for $Z-Z_1$ without conditioning.
+This proves the first line by telescoping. Use $P_i\le2^{k-i}U_k$
+and $4^{-k}\le U_k$ for the second.
+
+\leavevmode\phantomsection\label{def:primitive}
+For a smooth one-spin test $f$ with $\norm{f}_\infty\le1$ and
+$|\theta|\le 2\pi$ consider
+\begin{equation}\label{eq:primitive}
+ F_\theta(s)=\int_0^\theta
+       \left[f(e^{uT}s)-\int f\dd\sigma\right]\dd u .
+\end{equation}
+Its integral against $\sigma$ is zero and its supremum norm is at
+most $4\pi$. Its derivative under the same rotation is
+$f(e^{\theta T}s)-f(s)$, of norm at most two, independently of the
+derivatives of $f$. Apply \eqref{eq:first} and \eqref{eq:localinner}
+to this primitive. Replacing $\tau_o$ by one costs at most
+$C\omega 4^{-k}$. We obtain
+\[
+ \left|\E\big[f(e^{\theta T}s_o)-f(s_o)\big]\right|
+        \le C\big(C_0^{-1/2}+\omega\big)U_k .
+\]
+
+Every proper rotation is a product of a bounded number, depending
+only on $n$, of coordinate rotations. To see this, eliminate
+coordinates below the diagonal a column at a time with positive pivot,
+leaving the last entry fixed by the determinant. Apply the estimate
+successively to rotated tests and average the product rotation with
+\leavevmode\phantomsection\label{def:haar}respect to normalized Haar probability on $\SO(n)$. The group average
+of the test is the constant $\int f\dd\sigma$. The conclusion passes
+to continuous tests by uniform approximation and hence to all bounded
+measurable tests in total variation. Taking $H_0$ and $C_0$ large
+enough gives the bound $U_k/8$ in both cases.
+
+In the first case $P_{l+5+h(l)}\le U_k/8$. One further index,
+monotonicity of $P$ and the recursion for $U$ give \eqref{eq:contract}.
+\end{proof}
+
+\section{Finding an interval with small cumulative cost}\label{sec:start}
+
+If one used only the crude upper estimate
+$\raw_j\le1+2(j+1)a_j$, the divergence in \eqref{eq:rec}
+could be arbitrarily slow. We instead use the contraction to sum a
+different series.
+
+\begin{lemma}\label{lem:finiteweight}
+Under \eqref{eq:rec},
+\begin{equation}\label{eq:finiteweight}
+ \sum_{j\ge0}\frac{P_j}{\raw_j}<\infty .
+\end{equation}
+For every $\nu>0$ there are arbitrarily large $k$ with
+\begin{equation}\label{eq:good}
+ \raw_k+a_k\le k^\nu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the crude bound only to see that $\sum_j 1/\raw_j=\infty$.
+Start at $k=0$, take the least $l$ for which \eqref{eq:contract}
+applies and resume at $l+6+h(l)$. Continue indefinitely.
+The successive starting values of $U_k$ are at most $2,1,1/2,\ldots$.
+Within the sum in \eqref{eq:contract} the contribution to
+\eqref{eq:finiteweight} is at most $(C_0+1)U_k$ by minimality.
+Each margin adjacent to the summation interval, at $i=k$ or $i=l$,
+has length at most $C(1+\log a_i)$. At every $j$ in that margin
+we have $j\ge i$ and
+\[
+ \frac{P_j}{\raw_j}\le\min(U_k,1/a_i)\le \sqrt{U_k/a_i}.
+\]
+Each margin therefore costs at most $C\sqrt{U_k}$. This proves
+\eqref{eq:finiteweight}.
+
+\leavevmode\phantomsection\label{def:ysum}
+Write $Y_j=\raw_j+a_j$. The ratio $Y_j/Y_{j-1}$ is bounded for
+$j\ge1$ by the ratio bound on $a_j$ and $P_j\le2$. Hence
+\begin{equation}\label{eq:increments}
+ \sum_{j\ge1}\frac{\log Y_j-\log Y_{j-1}}{a_j}
+ \le C\sum_{j\ge1}\left(
+ \frac{P_j}{\raw_j}+\frac{1}{a_{j-1}}-\frac{1}{a_j}\right)<\infty .
+\end{equation}
+Indeed $\log Y_j-\log Y_{j-1}\le C(Y_j-Y_{j-1})/Y_j$.
+If $Y_j>j^\nu$ eventually, partial summation gives a contradiction.
+For any starting index $i\ge1$ the left sum through $M\ge i$
+starting at $i$ equals
+\[
+ \frac{\log Y_M}{a_M}+
+ \sum_{j=i}^{M-1}\log Y_j\left(\frac{1}{a_j}-\frac{1}{a_{j+1}}\right)
+ -\frac{\log Y_{i-1}}{a_i}.
+\]
+For large $i$ replace the first two types of logarithms by
+$\nu\log j$ at the corresponding indices, obtaining a lower bound.
+Summing back gives a divergent quantity by
+$\log j-\log(j-1)\ge1/j$ and \eqref{eq:rec}. This proves \eqref{eq:good}.
+\end{proof}
+
+
+\leavevmode\phantomsection\label{def:seed}
+Fix $0<\nu<(1-p)/2$. For a large $k$ satisfying \eqref{eq:good}
+put $D_k=k^\nu$. Throughout the indices up to $k$ the reciprocal
+terms are at least $1/D_k$ and the margins cost at most $C\log(2k)$
+indices. There is a constant $C_1$, independent of the chosen $k$,
+such that
+\begin{equation}\label{eq:seed}
+ U_j\le 4\exp(-c_1 k/D_k)\qquad
+       (\lceil k/2\rceil\le j\le k)
+\end{equation}
+for a fixed $c_1>0$. In fact starting at zero each use of
+\eqref{eq:contract} up to $\lfloor k/2\rfloor$ requires at most
+$C_1D_k$ indices including the two margins, since
+$\log(2k)=o(D_k)$. One may perform at least
+$\lfloor k/(2C_1D_k)\rfloor$ such contractions after increasing
+$C_1$ to cover rounding. Apply monotonicity thereafter.
+
+
+\section{Removing the length cutoff}\label{sec:restore}
+
+We now use an estimate in which the number of levels for a contraction
+depends on the cost already accumulated. A constant which grows
+exponentially with that number has to be tracked.
+
+\begin{proposition}\label{prop:restore}
+Let $q\ge H_0+6$ be an integer and $K\ge C_2(q+1)$, for a sufficiently
+large fixed $C_2$. Suppose that
+\begin{equation}\label{eq:qsum}
+ \sum_{m=K-q+H_0}^{K-6}\frac{1}{\raw_m}\ge C_0 .
+\end{equation}
+Then, with $i=\lfloor 3K/4\rfloor$,
+\begin{equation}\label{eq:restore}
+ P_K\le\frac{U_{K-q}}8
+       +\exp\big(C_3(q+1+(K+1)^p)\big)
+                \left(P_i^2+2^{-K/4}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:rest}
+Condition on the exterior of $\cB(o,T_0)$, where $T_0=2^K$.
+It suffices to estimate this ball with any boundary condition.
+Keep only bonds of length at most $r_0=2^{K-q+H_0}/16$.
+By Proposition~\ref{prop:contract} with input $K-q$ and $l=K-6$,
+the variation for this shortened system is at most $U_{K-q}/8$.
+The ball has one extra level of room.
+
+\leavevmode\phantomsection\label{def:interpolate}
+Interpolate the omitted log weights from zero to their original
+values by multiplication by $t\in[0,1]$. Write $\E_t,\Cov_t$ for
+expectation and covariance under the interpolated law. All these
+laws are in the original class. For $|f|\le1$,
+\begin{equation}\label{eq:interpolate}
+ \frac{\dd}{\dd t}\E_t f(s_o)=
+       \sum_{e:\,r>r_0}\wt_e\Cov_t\big(f(s_o),F_e(s_x,s_y)\big),
+\end{equation}
+where only pairs meeting the conditioned ball are present.
+Place an interior endpoint first and call it $x$, interchanging the
+arguments of the function as needed. \leavevmode\phantomsection\label{def:tailcost}The total omitted weight at
+\emph{any} site is at most $C 2^{2q}T_0^{-2}a_K$ by \eqref{eq:row}.
+Consequently the full sum of omitted weights is at most $C2^{2q}a_K$.
+
+\leavevmode\phantomsection\label{def:discard}
+Let $D=2^i$. Discard from the estimate by absolute value the pairs
+satisfying any of the conditions
+\[
+ d(o,x)<T_0^{7/8},\qquad
+ \dist(x,\cB(o,T_0)^c)\le 2D,\qquad
+ d(o,y)<2D .
+\]
+The first set of sites has cardinality at most $C T_0^{7/4}$, the
+second at most $C T_0 D$ and the third at most $C D^2$. Thus the
+total contribution of all discarded pairs to \eqref{eq:interpolate}
+is at most $C2^{2q}a_K T_0^{-1/4}$. This uses the same row bound at
+the second endpoint as at the first.
+
+
+\leavevmode\phantomsection\label{def:twoballs}
+For each remaining pair condition on the exterior of the two balls
+$V_0=\cB(o,D)$ and $V_x=\cB(x,D)$. Their distance is at least
+$T_0^{7/8}/2$ for large $K$. Also $y$ lies outside both since
+$r_0\ge 2D$ for the stated range of $K,q$. The total absolute
+log interaction between the balls is bounded by
+\begin{equation}\label{eq:betweencost}
+ C D^4 T_0^{-7/2} a_{K+2}\le C T_0^{-1/2} a_K .
+\end{equation}
+Indeed there are at most $C D^4$ pairs and their lengths are at most
+$2T_0$. Deleting this interaction changes an expectation of a uniformly
+bounded test by at most $C T_0^{-1/2}a_K$. \leavevmode\phantomsection\label{def:ratio}To see this, if the
+absolute exponent change is at most $v$, the ratio of densities lies
+in $[e^{-2v},e^{2v}]$. Use the trivial bound for $v>1$.
+
+Center $f$ by $\int f\dd\sigma$ and $F_e$ by its integral in the first
+spin against $\sigma$. The latter integral is a constant independent
+of the second spin by transitivity. Both centerings preserve the
+covariance. In the conditional law obtained after deletion the balls
+are independent. The centered factors have conditional means bounded
+in absolute value by $P_i$ and $CP_i$. This uses the fact that the
+second spin of the pair is already given. Their product thus has
+expectation bounded by $CP_i^2+CT_0^{-1/2}a_K$ in the original law
+after undoing the deletion and averaging. The other term in the
+covariance, a product of two unconditional means of centered functions,
+is bounded by $CP_i^2$ directly by conditioning on the exterior of
+the respective single balls. We have therefore bounded the integral
+of \eqref{eq:interpolate} in absolute value by
+\[
+ C2^{2q}a_K\left(T_0^{-1/4}+P_i^2+T_0^{-1/2}a_K\right).
+\]
+Use $a_K\le\exp(C_a(K+1)^p)$ to obtain \eqref{eq:restore}.
+All estimates are uniform under finite truncations of the exterior.
+\end{proof}
+
+\section{Completing the power bound}\label{sec:limit}
+
+\subsection{Keeping the cumulative cost bounded}
+
+\leavevmode\phantomsection\label{def:fixedq}
+Select a sufficiently large $k$ as in \eqref{eq:good}, with the
+choice of $\nu$ in \eqref{eq:seed}. Throughout the induction to
+follow use the same
+\begin{equation}\label{eq:fixedq}
+ q=H_0+5+\lceil 2C_0D_k\rceil,\qquad
+ \zeta=c_2/D_k,
+\end{equation}
+where $c_2>0$ is sufficiently small that $c_2<c_1/2$,
+$\zeta<\log 2$ and $e^{\zeta q}\le2$.
+The choice of $c_2$ can be made independently of large $k$.
+We prove
+\begin{equation}\label{eq:induct}
+ U_j\le e^{-\zeta j}\quad(j\ge\lceil k/2\rceil),\qquad
+ \raw_j\le 2D_k\quad(j\ge0).
+\end{equation}
+These hold through $k$ by \eqref{eq:good} and \eqref{eq:seed}.
+
+Suppose they hold up to $K-1$, where $K>k$. There are
+$q-H_0-5$ terms in \eqref{eq:qsum}, each at least $1/(2D_k)$.
+Also $K\ge C_2(q+1)$, and $K-q,\lfloor3K/4\rfloor\ge\lceil k/2\rceil$
+for large $k$. Thus the first term on the right of \eqref{eq:restore}
+is at most $e^{-\zeta K}/4$. The exponent in the error prefactor
+satisfies, uniformly for $K\ge k$,
+\begin{equation}\label{eq:slack}
+ \frac{C_3(q+1+(K+1)^p)}{\zeta K}
+   \le C\big(k^{2\nu-1}+k^{\nu+p-1}\big)
+   \longrightarrow0
+\end{equation}
+as the starting index $k$ is increased. Since
+$P_i^2\le e^{2\zeta} e^{-3\zeta K/2}$, the full error in
+\eqref{eq:restore} is at most $e^{-\zeta K}/2$ for every such $K$
+by fixing $k$ sufficiently large. Hence $P_K\le e^{-\zeta K}$.
+The recursion $U_K=\max(U_{K-1}/2,P_K)$ gives the required bound on
+$U_K$.
+
+Finally
+\[
+ \raw_K-\raw_k\le\sum_{j>k}\exp\big(C_a(1+j)^p-\zeta j\big)
+             \le\sum_{j>k} e^{-\zeta j/2}
+             \le C D_k e^{-\zeta k/2}\le D_k .
+\]
+In the first inequality we extend the numerical majorant beyond $K$,
+without assuming any estimate for $P_j$ there. This proves the second
+part of \eqref{eq:induct} and closes the induction. It follows that
+$\sum_{j\ge0}a_jP_j<\infty$. Taking $j=\lfloor\log_2 R\rfloor$
+in \eqref{eq:induct} and enlarging the constant to cover small radii
+proves \eqref{eq:tv} with $\eta=\zeta/\log 2$. At each fixed volume the
+result extends from finite bond lists by uniform convergence of the
+exponent. This finishes the proof of Theorem~\ref{thm:power}.
+
+
+\subsection{Invariance of the full spin law}
+
+\leavevmode\phantomsection\label{def:joint}
+We give the argument because uniform one-site marginals by themselves
+do not imply joint invariance. Take a smooth test $F$ of spins in a
+fixed finite set $D$ and a generator $T$. Fix a large first tent
+level $m_0$ so that $D$ is in the half plateau. Average $s$ consecutive
+tents with equal weights, in a conditional volume containing the
+required ball with $d_0=h(l)$, $l=m_0+s-1$. The boundedness of
+$\raw_m$ and Lemma~\ref{lem:tent} give $\norm{Z}_2\le C/\sqrt{s}$.
+By \eqref{eq:first} and \eqref{eq:local},
+\begin{equation}\label{eq:inv}
+ \left|\E\sum_{i\in D}\partial_i F\right|
+ \le C\norm{F}_\infty s^{-1/2}
+       +C4^{-m_0}a_{m_0}\sum_{i\in D}\norm{\partial_iF}_\infty .
+\end{equation}
+The estimate is uniform in the exterior. Pass from truncated exterior
+data to the given specification and then average in any Gibbs law.
+Let $s$ tend to infinity first and $m_0$ second. The expectation
+of the joint derivative vanishes. Apply this to each common rotate of
+the test and integrate in the rotation angle. Coordinate rotations
+generate $\SO(n)$, so density of smooth tests proves the last part
+of Corollary~\ref{cor:pairs}.
+
+
+\section{Recurrence and the onset of order}\label{sec:order}
+
+\subsection{Spatial symbols}
+
+\leavevmode\phantomsection\label{def:symbol}
+Return to the original sequence $a_j$ in \eqref{eq:envelope}.
+For a nonnegative summable symmetric kernel $J$ define
+\begin{equation}\label{eq:symbol}
+ \lambda_J(q)=\sum_{z\ne0}J(z)(1-\cos(q\cdot z)),
+ \qquad q\in[-\pi,\pi]^2 .
+\end{equation}
+\leavevmode\phantomsection\label{def:freq}
+Use $|q|$ for the maximum norm, and integrate frequencies with
+$\dd\mu(q)=\dd q/(2\pi)^2$. Frequency shell $k\ge0$ means
+$2^{-k-1}<|q|\le2^{-k}$.
+
+\begin{lemma}\label{lem:rec}
+The random walk with transition probabilities proportional to $\wt$
+is recurrent if and only if \eqref{eq:rec} holds.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:walk}
+The characteristic function of one step is
+$\gamma(q)=1-\lambda_{\wt}(q)/\sum_{z\ne0}\wt(z)$.
+By Fourier inversion the expected number of visits to the start,
+discounted at time $m$ by $t^m$ for $0<t<1$, is
+$\int (1-t\gamma(q))^{-1}\dd\mu(q)$. Recurrence is equivalent to
+divergence of this quantity as $t\uparrow1$, by the renewal property
+at returns. This in turn is equivalent to divergence of
+$\int 1/\lambda_{\wt}\dd\mu$. Use Fatou in the divergent case,
+and dominate by $1+1/(1-\gamma)$ in the finite case.
+
+For the upper estimate replace $a$ by its majorant \eqref{eq:regular}
+and sum the spatial shells through $k$ using
+$1-\cos(q\cdot z)\le C |q|^2|z|^2$. The remaining shells have
+total weight at most $C4^{-k}\widetilde a_k$. On frequency shell $k$,
+\begin{equation}\label{eq:symbolupper}
+ \lambda_{\wt}(q)\le C4^{-k}(k+1)\widetilde a_k
+                  \le C'4^{-k}(k+1)a_{2k}.
+\end{equation}
+Since shell area is comparable to $4^{-k}$, \eqref{eq:rec} gives
+divergence of the integral.
+
+For the reverse estimate take spatial shells $j\le k-3$. On each
+one, $|q\cdot z|\le1$ and $1-\cos(q\cdot z)\ge c(q\cdot z)^2$.
+Symmetry cancels the mixed term in the sum, and the sum of
+$z_1^2$ or $z_2^2$ on the shell is at least $c2^{4j}$. Thus
+\begin{equation}\label{eq:symbollower}
+ \lambda_{\wt}(q)\ge c|q|^2\sum_{j=0}^{k-3}a_j
+       \ge c'4^{-k} k a_{\lfloor k/2\rfloor}\qquad(k\ge10).
+\end{equation}
+The nearest neighbors bound the symbol away from zero off any
+neighborhood of the origin. Convergence of the series gives convergence
+of the integral by grouping the terms of indices $2j$ and $2j+1$.
+\end{proof}
+
+\subsection{A kernel with reflection positivity}
+
+\leavevmode\phantomsection\label{def:mix}
+For the construction of an ordered example introduce
+\begin{equation}\label{eq:coeff}
+ b_j=\min_{0\le i\le j} 2^{j-i}a_i,\qquad
+ K_b(z)=\sum_{j\ge0}2^{-4j}b_j\exp(-\norm{z}_1/2^j).
+\end{equation}
+The value at zero will not contribute to any spin interaction. The
+sequence is nondecreasing with $b_{j+1}=\min(2b_j,a_{j+1})$ and
+$b_j\le a_j$. For all large $j$,
+$b_j\ge a_{\lfloor j/2\rfloor}$. In fact for $i< j/2$ the factor
+$2^{j-i}$ already exceeds $a_j$ by the growth assumption.
+
+On shell $j$,
+\begin{equation}\label{eq:comparekernel}
+ c 2^{-4j} b_j\le K_b(z)\le C 2^{-4j} b_j .
+\end{equation}
+The matching term alone gives the lower bound. For larger indices
+sum the geometric series using $b_{j+h}\le 2^h b_j$. For smaller ones
+the series $\sum_{h\ge1}2^{4h}\exp(-2^h)$ converges. In particular $K_b\le C\wt$.
+The same estimate holds for any nondecreasing positive $b$ with
+$b_{j+1}\le2b_j$. The proof of \eqref{eq:symbollower} now gives,
+for the choice \eqref{eq:coeff}, on every sufficiently deep frequency
+shell $k$,
+\begin{equation}\label{eq:mixlower}
+ \lambda_{K_b}(q)\ge c4^{-k} k a_{\lfloor k/4\rfloor}.
+\end{equation}
+
+
+\leavevmode\phantomsection\label{def:torus}
+Let $\Torus=(\Z/N\Z)^2$ with $N$ even and $N\ge4$. Periodize by
+$K_{b,N}(x)=\sum_{u\in\Z^2}K_b(x+Nu)$, ignoring self-pairs.
+Fix $B>0$. Take spins of unit length with the interaction $B K_{b,N}(x-y)
+s_x\cdot s_y$ counted once per unordered pair. Denote expectation
+by $\E_N$. Use the wave vectors
+$\mathcal K_N=(2\pi/N)\Z^2\cap[-\pi,\pi)^2$.
+For a real array $f$ put $\widehat f(q)=\sum_x f_x e^{\iu q\cdot x}$
+with $\iu^2=-1$. We use this convention also for finitely supported
+arrays on the lattice.
+
+\begin{lemma}\label{lem:infr}
+For every real $f$ of sum zero and $B>0$,
+\begin{equation}\label{eq:infr}
+ \E_N\left\|\sum_{x\in\Torus} f_x s_x\right\|_2^2
+ \le \frac{n}{B N^2}\sum_{q\in\mathcal K_N\setminus\{0\}}
+           \frac{|\widehat f(q)|^2}{\lambda_{K_b}(q)} .
+\end{equation}
+Also the periodic dot correlation $g_N(d,y)$ at displacement $(d,y)$
+satisfies
+\begin{equation}\label{eq:axis}
+ |g_N(d,y)|\le g_N(d,0)\quad(0\le d\le N/2),\qquad
+ d\mapsto g_N(d,0)\text{ is nonincreasing on }[0,N/2].
+\end{equation}
+\leavevmode\phantomsection\label{def:euclid}
+Here $d,y$ are integers and $\norm{\cdot}_2$ on the left of
+\eqref{eq:infr} is Euclidean in spin space.
+\end{lemma}
+
+\begin{proof}
+The infrared estimate uses the method of Fr\"ohlich, Simon and
+Spencer~\cite{fss} and its long-range extension by Fr\"ohlich,
+Israel, Lieb and Simon~\cite{fils}. See also
+Biskup~\cite[Lemma~5.5 and Theorem~5.6]{bis}. For the comparison
+with the axis and monotonicity along it, see Lees and
+Taggi~\cite[Theorem~2.1]{lt}. We derive the absolute value bound
+in \eqref{eq:axis} directly by reflection.
+\leavevmode\phantomsection\label{def:reflect}
+Let $\vartheta$ reflect the torus across opposite lines parallel to a
+coordinate axis, either through sites or through midpoints of bonds.
+For two points $x,x'$ of the open half, let $s$ be the sum of their
+depths from one reflecting line. Each term of $K_{b,N}(x-\vartheta x')$
+has normal factor, writing $v=2^{-j}$,
+\begin{equation}\label{eq:normal}
+ \frac{e^{-v s}+e^{-v(N-s)}}{1-e^{-Nv}}.
+\end{equation}
+These two summands are positive multiples of outer products. In the
+tangential direction the periodized exponential is positive semidefinite
+\leavevmode\phantomsection\label{def:poisson}
+since at frequency $w$ its Fourier series over $r\in\Z$ gives
+\begin{equation}\label{eq:poisson}
+ \sum_{r\in\Z}e^{-v|r|} e^{\iu w r}
+   =\frac{1-e^{-2v}}{1-2e^{-v}\cos w+e^{-2v}}>0 .
+\end{equation}
+The product in the two coordinates and then the positive sum preserve
+positive semidefiniteness.
+
+\leavevmode\phantomsection\label{def:rp}
+For real functions $F,G$ of the closed half, $\E_N[F\,\vartheta G]$
+is a positive semidefinite symmetric form, with $\vartheta G$ evaluated
+on the reflected configuration. Indeed, condition on the sites lying
+on fixed lines, if any. All terms confined to a half and its boundary
+give two identical reflected weights. The cross exponent is an inner
+product of two functions of the half configurations by the preceding
+matrix calculation. Its exponential is positive semidefinite by
+expansion in tensor powers. Integration with the reflected weights
+and then averaging the fixed spins preserves this property.
+
+
+For $d>0$ use reflection in the line at $d/2$. Cauchy--Schwarz for
+the spins at $(0,0)$ and $(0,y)$ gives the first part of \eqref{eq:axis}.
+For $d=0$ use unit length. Applying positivity to the difference of
+the spins at $(0,0)$ and $(1,0)$ gives
+\[
+ g_N(d,0)-2g_N(d-1,0)+g_N(d-2,0)\ge0,\qquad 2\le d\le N .
+\]
+Both sites lie in the closed half ending at $d/2$. This proves
+convexity on the segment from zero to $N$, and symmetry implies
+the monotonicity assertion.
+
+\leavevmode\phantomsection\label{def:shift}
+For a vector shift $u$ put $t_x=s_x-u_x$ and consider
+\begin{equation}\label{eq:shift}
+ I(u)=\int\exp\left\{-\frac B2\sum_{\{x,y\}}K_{b,N}(x-y)
+         \norm{t_x-t_y}_2^2\right\}\prod_x\dd\sigma(s_x).
+\end{equation}
+\leavevmode\phantomsection\label{def:dup}
+Reflect through bonds. If $u_1,u_2$ duplicate the respective halves
+by reflection, $I(u)^2\le I(u_1)I(u_2)$. In fact the cross terms
+containing only $\norm{t_x}_2^2$ belong to the half weights. The
+remaining exponential is the same positive kernel evaluated on the
+shifted arrays. Apply Cauchy--Schwarz to the tensor expansion integrated
+over the two halves, whose shifts can be different.
+
+A maximum exists modulo constant shifts. On the mean-zero subspace
+the shift energy is coercive uniformly for bounded spins by nearest-neighbor
+connectivity. Among maximizers take one with the fewest unequal
+nearest-neighbor pairs of shifts. Both duplications again maximize,
+subtracting their averages if necessary. Each uncut pair occurs twice
+in the two new counts together and each cut pair has become equal.
+A cut through an unequal pair would contradict minimality.
+Thus $I(u)\le I(0)$.
+
+\leavevmode\phantomsection\label{def:lap}
+Let $(f,h)=\sum_x f_x h_x$ and
+$(\mathcal L f)_x=\sum_{y\ne x} K_{b,N}(x-y)(f_x-f_y)$.
+The eigenvalue at $q$ is exactly $\lambda_{K_b}(q)$ by full
+periodization. For $f$ of sum zero, insert $u_x=t(\mathcal L^{-1}f)_x e_i$
+in \eqref{eq:shift}, using the inverse off constants and a spin coordinate
+unit vector $e_i$. At zero shift the integrand is the Gibbs weight up
+to a constant. Expanding the square gives
+\[
+ \E_N \exp\{B t\textstyle\sum_x f_x(s_x)_i\}
+       \le \exp\{B t^2(f,\mathcal L^{-1}f)/2\}.
+\]
+Differentiate twice at zero, where both sides agree and have the
+same first derivative. Sum over $i$ and use Parseval for
+\eqref{eq:infr}.
+\end{proof}
+
+\subsection{A nonzero magnetization in mean square}
+
+Suppose \eqref{eq:rec} fails. On shell $k$ the number of nonzero torus
+frequencies is at most $C N^2 4^{-k}$ whenever the shell is nonempty,
+since then $N2^{-k}\ge2\pi$. Using \eqref{eq:mixlower} and grouping
+indices in fours we obtain
+\begin{equation}\label{eq:irfinite}
+ \sup_N\frac1{N^2}\sum_{q\in\mathcal K_N\setminus\{0\}}
+             \frac1{\lambda_{K_b}(q)}<\infty .
+\end{equation}
+At frequencies bounded away from zero use the nearest-neighbor terms.
+
+\leavevmode\phantomsection\label{def:mag}
+Set $M_N=N^{-2}\sum_x s_x$. Take
+$f_x=\one_{\{x=0\}}-N^{-2}$ in \eqref{eq:infr}.
+By translation invariance and unit length,
+\[
+ 1-\E_N\norm{M_N}_2^2=\E_N\norm{s_0-M_N}_2^2\le C/B .
+\]
+Thus $\E_N\norm{s_x-s_y}_2^2\le4C/B$ for every pair by comparison
+through $M_N$. For fixed sufficiently large $B$ the correlations are
+uniformly positive. Extend the torus configurations periodically and
+pass to a subsequential weak limit. This law is translation invariant
+and Gibbs for $K_b$. Indeed for any fixed set the contributions
+of interactions beyond a fixed length are uniformly small by
+summability, including interactions with distant periodic copies.
+All shorter interactions eventually agree with the lattice ones.
+This proves Theorem~\ref{thm:sharp} with $J=K_b$.
+
+
+\section{Recurrent walks with arbitrarily slow spin decay}\label{sec:slow}
+
+The construction alternates two types of interval. On one the
+factor $a$ is constant for long enough to secure recurrence. On
+the other the interaction strengthens enough to carry a nonnegligible
+block magnetization to arbitrarily large distances. To keep lowering
+the rate of growth of $a$, we use the magnetization already present
+in one square to start a new plane rotator model at a larger scale.
+
+\subsection{The two kernels}
+
+\leavevmode\phantomsection\label{def:slow}
+Fix $0<\eps<1$. Choose a continuous piecewise linear function
+$h$ on $[0,\infty)$ starting at $h(0)=0$, with slopes between $0$ and $\eps$.
+The supremum of the slopes to the right of $t$ will tend to zero
+as $t\to\infty$.
+Use $a(r)=2^{h(\log_2 r)}$ in \eqref{eq:slowkernel}. In this section
+$a_j=a(2^j)$, and $K_a$ denotes the sum in \eqref{eq:coeff}
+using $a_j$ in place of $b_j$. By \eqref{eq:comparekernel} and
+comparison of spatial norms there is $C_*$ independent of $h$ with
+\begin{equation}\label{eq:kernelcomparison}
+ C_*J(z)\ge2K_a(z),\qquad K_a(z)\asymp J(z)\quad (z\ne0).
+\end{equation}
+In particular $K_a$ is bounded below on the nearest neighbors
+uniformly in $h$. The first moment of either kernel is finite since
+$\eps<1$.
+
+\leavevmode\phantomsection\label{def:slowestimate}
+On frequency shell $k\ge0$,
+\begin{equation}\label{eq:slowsymbol}
+ \lambda_J(q)\le C(k+1)a_k4^{-k},\qquad
+ \lambda_{K_a}(q)\ge c a_k 4^{-k}.
+\end{equation}
+For the upper bound sum the spatial shells as in
+\eqref{eq:symbolupper}, using $a_{k+i}\le 2^{\eps i}a_k$ for
+$i\ge0$. For the lower bound use just the term at $k$ in $K_a$.
+It is at least $c 2^{-4k} a_k$ throughout $|z|\le 2^{k-2}$.
+On that square $|q\cdot z|\le1$ and the sum of $(q\cdot z)^2$
+is at least $c|q|^2 2^{4k}$ when $k\ge2$. This proves in fact
+$\lambda_{K_a}(q)\ge c a_k |q|^2$ for $|q|\le2^{-k}$.
+Bounded $k$ are covered by nearest neighbors. It follows from the
+upper bound and the return calculation of Lemma~\ref{lem:rec}
+that \eqref{eq:rec} still suffices for recurrence.
+
+\leavevmode\phantomsection\label{def:angle}
+For any fixed finite $B>0$ the latter condition also implies decay to
+zero of the dot correlation in every Gibbs state of the rotator
+with coupling $BJ$. To see this, write $s_x=(\cos\theta_x,\sin\theta_x)$
+and center the tents of \eqref{eq:tent} at zero, with $m_0=0$.
+For $|z|\ge2^{l+1}$ differentiate $\sin(\theta_0-\theta_z)$
+along the angles at speed $\phi$. Its derivative is $s_0\cdot s_z$.
+By integration by parts twice and Cauchy--Schwarz, as in the
+ordinary smooth case, the square of its expected derivative is at most
+\[
+ B\sum_{\{x,y\}} J(y-x)(\phi_x-\phi_y)^2
+ \ \le\ C B\sum_{m=0}^l c_m^2(m+1)a_m .
+\]
+Indeed the second moment of the logarithmic derivative equals the
+negative expected second derivative of the log density. For the
+last inequality sum \eqref{eq:mixedtent} using
+$\sum_{i>0}2^{-(1-\eps)i}<\infty$. The rotations have finite
+support, so conditioning outside it justifies both differentiations.
+Choosing $c_m$ proportional to $1/((m+1)a_m)$ makes the right side
+tend to zero under \eqref{eq:rec}.
+
+\subsection{Ferromagnetic comparisons and the choice of state}
+
+\leavevmode\phantomsection\label{def:coupling}
+Use $H$ for a nonnegative symmetric summable interaction including
+the inverse temperature. Its contribution from a pair $x,y$ to the
+log weight is $H(y-x)\cos(\theta_x-\theta_y)$, counted once.
+In a free box or a periodic system, for any integer linear forms
+$U,V$ in the angles,
+\begin{equation}\label{eq:gin}
+ \Cov(\cos U,\cos V)\ge0 .
+\end{equation}
+Here is the doubling argument for this Ginibre inequality~\cite{gin}.
+Twice the covariance is the mean product of the differences of
+\leavevmode\phantomsection\label{def:doubling}
+the two cosines across independent copies. Write the copies as
+$\alpha+\alpha'$ and $\alpha-\alpha'$. Before tilting this is a
+surjective torus homomorphism preserving normalized Haar measure.
+The product of the differences becomes
+$4\sin U(\alpha)\sin V(\alpha)\sin U(\alpha')\sin V(\alpha')$.
+The tilted pair factors are exponentials of
+$2H(y-x)\cos(\alpha_x-\alpha_y)\cos(\alpha'_x-\alpha'_y)$.
+Expanding them gives a convergent sum of squares with nonnegative
+coefficients.
+
+Each cosine expectation is therefore increasing in every coupling.
+\leavevmode\phantomsection\label{def:free}
+Enlarging a free volume first adds independent spins and then
+increases interactions. Thus its limit exists along any exhaustion
+for every fixed cosine. Sine expectations vanish by simultaneous
+angle reversal. Fourier approximation on all finite products gives
+a unique free limit, translation invariant and Gibbs.
+
+\begin{lemma}\label{lem:product}
+In free or periodic systems with these couplings, and in their limits,
+\begin{equation}\label{eq:three}
+ \E(s_x\cdot s_z)\ \ge\
+ \E(s_x\cdot s_y)\,\E(s_y\cdot s_z).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Center the angles at $\theta_y$. The product of the cosines of the
+centered angles at $x,z$ has mean at least the right side
+by \eqref{eq:gin}. It remains to show that the product of their
+sines has nonnegative mean. Condition in finite volume on all
+centered cosines. Before tilting the signs of the sines away from $y$
+are independent fair signs. After tilting they form a zero-field
+Ising model whose coupling on each pair is the original coupling
+times the product of the absolute sines. All its pair expectations
+are nonnegative, by expanding the exponentials and averaging the
+signs. This proves \eqref{eq:three} and it passes to limits.
+\end{proof}
+
+\begin{lemma}[Comparison with strict slack]\label{lem:slack}
+Let $H_2\ge H_1\ge0$ be two such interactions and suppose
+$H_2(z)>H_1(z)$ at a fixed $z\ne0$. The free correlation of
+$H_2$ at $z$, and every limit of fully periodized correlations
+there, dominate the correlation at $z$ of any translation-invariant
+Gibbs state of $H_1$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:pressure}
+Let $g_1(z)$ be that state's correlation and choose
+$0<t<H_2(z)-H_1(z)$. Add $u$ at each of $z,-z$ to $H_1$,
+$0\le u\le t$. Denote the limiting log partition function per
+site by $p(u)$. The limit is the same with free, fixed or fully
+periodized boundary conditions. At fixed range, tiling a large
+square by squares of side $l$ costs at most $C/l$ per site in
+cut interactions plus a remainder tending to zero at fixed $l$.
+This proves existence by comparing the upper and lower limits,
+and changing the outer boundary costs a vanishing amount per site.
+The omitted tail costs at most its row sum per site, uniformly in
+the volume and the boundary. In particular all these statements
+apply with arbitrary fixed exterior spins.
+
+For a fixed boundary the log ratio of the partition functions at
+$t$ and zero is at least the mean increment of the exponent in the
+unperturbed conditional state, by Jensen's inequality. Average
+the boundary under the chosen Gibbs state. On dividing by the
+volume and passing to the limit this gives
+$p(t)-p(0)\ge t g_1(z)$, since there is one unordered pair of the
+specified displacement per site up to a boundary error.
+By convexity the finite-volume derivatives at $t$ have lower
+limit at least $g_1(z)$, for either free or periodic volumes.
+For large tori the derivative per site is exactly the correlation.
+For free volumes it is the sum of the correlations over the
+internal pairs divided by volume. Increase the couplings to
+$H_2$ and use \eqref{eq:gin}. In free volumes each resulting
+pair correlation is bounded above by the infinite free value at
+that displacement, by volume monotonicity. This proves the lemma.
+\end{proof}
+
+
+
+
+\section{A sequence of magnetized squares}\label{sec:fold}
+
+\subsection{Comparing lengths}
+
+\leavevmode\phantomsection\label{def:wells}
+On a finite graph take independent rotation-invariant planar spins $Z_x=R_x(\cos\theta_x,\sin\theta_x)$ with lengths in
+$[0,1]$. Use $\E_0$ for this product law and $\E_H$ for the law
+after tilting by $\exp(\sum_{\{x,y\}}H_{xy}Z_x\cdot Z_y)$ with
+$H_{xy}\ge0$. With deterministic lengths $r_x$ instead, use
+$\E_{H,r}$ for the corresponding expectation.
+
+\begin{lemma}[Wells comparison]\label{lem:wells}
+If $0\le r_x\le\E_0 R_x/2$ at each site, then
+\begin{equation}\label{eq:wells}
+ \E_H(Z_x\cdot Z_y)\ge
+ \E_{H,r}\big[r_xr_y\cos(\theta_x-\theta_y)\big].
+\end{equation}
+The assertion includes $x=y$.
+\end{lemma}
+
+\begin{proof}
+We give the special case of Dario and Garban~\cite[Proposition~3.1]{dg}
+used here. For all integers $i,j\ge0$ and $0\le r\le \E_0 R/2$
+we have
+\begin{equation}\label{eq:wellmoment}
+ \E_0 (R-r)^i(R+r)^j\ge0 .
+\end{equation}
+Only odd $i$ need attention. On either side of $r$, replacing
+$(R+r)^j$ by $(2r)^j$ gives a lower bound for the product.
+By convexity,
+$\E_0(R-r)_+^i\ge(\E_0 R-r)^i\ge r^i\ge\E_0(r-R)_+^i$,
+\leavevmode\phantomsection\label{def:positive}
+where $v_+=\max(v,0)$.
+
+Compare independent copies of the variable and fixed models,
+respectively. Use $\alpha+\alpha'$ and $\alpha-\alpha'$ as above
+for the angles, including independent dummy angles for spins of
+\leavevmode\phantomsection\label{def:anglediff}
+length zero before the tilt. For a pair $u,v$ write
+$d(\alpha)=\alpha_u-\alpha_v$. Its contribution to the joint
+exponent, apart from the coupling, is
+\[
+ (R_uR_v+r_ur_v)\cos d(\alpha)\cos d(\alpha')
+ -(R_uR_v-r_ur_v)\sin d(\alpha)\sin d(\alpha').
+\]
+The difference of the two observables has the same form on $x,y$
+with the signs \emph{inside} the parentheses interchanged.
+Expand the exponentials. Each angular integral is a square times
+$(-1)$ to the number of sine factors in one copy. If this number is
+odd the integral vanishes by angle reversal. Each remaining product of
+length factors has nonnegative integral, by \eqref{eq:wellmoment} and
+\[
+ 2(R_uR_v\pm r_ur_v)=
+ (R_u+r_u)(R_v\pm r_v)+(R_u-r_u)(R_v\mp r_v).
+\]
+On the diagonal the observable difference is simply
+$(R_x-r_x)(R_x+r_x)$. The finite sums in the exponent and bounded
+variables justify termwise integration.
+\end{proof}
+
+\subsection{A large torus with a prescribed lower bound}
+
+\leavevmode\phantomsection\label{def:stageT}
+Fix a slope $0<e\le\eps$ and let $\delta=e/4$.
+Take another nondecreasing sequence $A_j$ with
+$A_0=1$ and $A_{j+1}\le 2^\eps A_j$. Use $K_A$ as in
+\eqref{eq:coeff} with these coefficients and let $K_{A,N}$ be
+its full periodization. Use integers $m\ge1$, $b\ge7m$ and set
+$L=2^m$, $N=2^b$. Assume
+\begin{equation}\label{eq:window}
+ A_j\ge 2^{e j/2}\qquad(m\le j\le b).
+\end{equation}
+\leavevmode\phantomsection\label{def:windowmean}
+Write $M_t$ for the mean spin on the square $[0,t)^2$ in the torus.
+We use $M_L$ on the smaller square and $M_N$ on the full torus.
+
+\begin{lemma}\label{lem:hold}
+There are $Q_e<\infty$, $0<c_e\le1$ and a minimum $m$ depending
+only on $e,\eps$ such that for the unit rotator on the torus
+with coupling $Q K_{A,N}$,
+\begin{equation}\label{eq:hold}
+ Q\ge Q_e\quad\Longrightarrow\quad
+         \E_N\norm{M_N}_2^2\ge c_e L^{-\delta}.
+\end{equation}
+The bound is uniform in the final level $b\ge7m$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:torustemp}
+The nearest-neighbor plane rotator result of Fr\"ohlich and
+Spencer~\cite[Theorem~C]{fs} supplies a finite coupling $\beta_0$
+and a Gibbs state with dot correlations at least
+$c(1+|x-y|)^{-\delta}$ for all pairs, since their exponent tends
+to zero as the coupling increases. Average translates over growing
+squares and pass to a limit to make the state translation invariant.
+The lower bound and the Gibbs property persist. Choose $Q_e\ge1$
+so large that $Q_e K_{A,N}$ dominates the nearest-neighbor interaction
+with at least one unit of slack on the nearest neighbors. The term
+at zero level in $K_A$ suffices. It is enough to prove the estimate
+at $Q=Q_e$ by \eqref{eq:gin}.
+
+\leavevmode\phantomsection\label{def:stageconstants}
+Write $C_e,c'_e$ for positive constants in this argument that
+may depend on $e$ and $\eps$, uniformly in $b$ and $m$.
+We need a \emph{finite} version of the pressure comparison.
+\leavevmode\phantomsection\label{def:perturb}
+For $0<|z|<L$ add $t=c' L^{-4}$ at displacements $\pm z$ to
+the nearest-neighbor model. For sufficiently small fixed $c'>0$
+the resulting coupling on the torus is at most $Q_e K_{A,N}$
+by the term at level $m$ and the slack on nearest neighbors.
+Write $p_N(u)$ for the log partition function per site of the
+perturbed nearest-neighbor torus with increment $u$. Then
+\begin{equation}\label{eq:seam}
+ p_N'(t)\ge\frac{p_N(t)-p_N(0)}{t}
+     \ge c(1+|z|)^{-\delta}
+            -C_e\left(\frac{L^4}N+\frac LN\right).
+\end{equation}
+Indeed, apply Jensen as in Lemma~\ref{lem:slack} to a square of
+side $N$ with boundary sampled from the nearest-neighbor state.
+There are at least $N^2$ unordered pairs of displacement $z$
+meeting the square, each with positive expected dot product in
+that state. Replacing the fixed boundary by the torus costs at
+most $C\beta_0 N+C t L N$ in each log partition function. Only
+sites within $|z|$ of the boundary can participate in a changed
+pair of displacement $z$. Divide by $t N^2$ to obtain
+\eqref{eq:seam}.
+
+Since $N>2L$, the derivative is the torus correlation at $z$.
+Using $N\ge L^7$ and \eqref{eq:gin}, every pair in the smaller square
+in the $Q_e K_{A,N}$ model thus has correlation at least
+$c'_{e} L^{-\delta}$ for all large $m$. In particular
+$\E_N\norm{M_L}_2^2\ge c'_{e} L^{-\delta}$.
+
+We claim
+\begin{equation}\label{eq:block}
+ \E_N\norm{M_L-M_N}_2^2\le C_e L^{-e/2}.
+\end{equation}
+Apply \eqref{eq:infr} to the difference of the normalized indicators.
+\leavevmode\phantomsection\label{def:highmode}
+For $|q|>1/L$, the term at $m$ gives
+$\lambda_{K_A}(q)\ge c A_m L^{-2}$.
+Including the origin, its mass is comparable to $A_m L^{-2}$.
+By \eqref{eq:poisson} its normalized transform is the product over
+the two coordinates of
+\[
+ \frac{(1-\exp(-1/L))^2}
+ {(1-\exp(-1/L))^2+2\exp(-1/L)(1-\cos q_i)} .
+\]
+Both factors lie in $[0,1]$ and at least one is uniformly below
+one. By Parseval the contribution is at most $C/A_m$.
+On the remaining nonzero frequency shells $j\ge m$ we have
+$j\le b$, and \eqref{eq:slowsymbol} with factors $A$ gives
+$\lambda_{K_A}\ge c A_j4^{-j}$. There are at most
+$C N^2 4^{-j}$ frequencies on the shell and the transform has
+absolute value at most one away from zero. Thus the rest costs
+at most $C\sum_{j=m}^b 1/A_j\le C_e L^{-e/2}$. The zero mode
+cancels. This proves \eqref{eq:block}.
+
+Translation invariance gives
+$\E_N(M_L\cdot M_N)=\E_N\norm{M_N}_2^2$.
+Subtract \eqref{eq:block} from the lower bound on
+$\E_N\norm{M_L}_2^2$ and use $\delta<e/2$.
+\end{proof}
+
+
+\subsection{Folding a torus into a square}
+
+\leavevmode\phantomsection\label{def:oldblock}
+Suppose a finite zero-field rotator on a square of side $D=2^d$
+has nonnegative pair couplings bounded by $\beta K_a$, using
+only the terms through level $d$ of that kernel as a bound.
+Suppose the squared norm of its vector mean has expectation at
+least $w>0$. A single site gives $d=0,w=1$. We call each copy of
+this square a block. The microscopic coefficient $\beta$ will be
+fixed throughout.
+
+\leavevmode\phantomsection\label{def:blocks}
+Put $N^2$ independent copies in a square of side $DN$. Index them
+by $\Torus$ using the following order in each coordinate. Starting at
+torus coordinate zero, the successive positions are
+\begin{equation}\label{eq:fold}
+ 0,\ 2,\ 4,\ \ldots,\ N-2,\ N-1,\ N-3,\ \ldots,\ 3,\ 1 .
+\end{equation}
+\leavevmode\phantomsection\label{def:blockdist}
+A step moves at most two places, including the step closing the
+cycle. If $u,v$ are distinct torus sites at periodic maximum
+distance $k$, every pair of microscopic sites $x,y$ in the respective
+blocks satisfies $|x-y|\le 3Dk$.
+
+Use
+\begin{equation}\label{eq:relative}
+ A_j=\frac{a_{d+j}}{a_d}\quad(0\le j\le b),\qquad
+ A_j=A_b\quad(j>b).
+\end{equation}
+There is a constant $c_0>0$ independent of the stage such that
+\begin{equation}\label{eq:embed}
+ \sum_{i=0}^{d+b} 2^{-4i} a_i\exp(-\norm{x-y}_1/2^i)
+       \ge c_0 D^{-4}a_d K_{A,N}(u-v).
+\end{equation}
+In fact for $2^j\le k<2^{j+1}$ the term $d+j$ on the left is
+at least $\exp(-12)D^{-4}2^{-4j}a_{d+j}$. A nearest image on
+the right contributes at most $C2^{-4j} A_j$ to $K_{A,N}$ by
+\eqref{eq:comparekernel}. Choose that image in a centered fundamental
+square. The rest contribute at most $C A_b N^{-4}$ in total, since
+an image with nonzero translation index $z$ is at distance at
+least $N|z|/2$. Use $A_b/A_j\le 2^{\eps(b-j)}$ to conclude.
+
+Assign every microscopic pair across the two blocks the log
+coupling $c_0\beta D^{-4} a_d K_{A,N}(u-v)$. Do this for each
+unordered pair of blocks and leave all earlier couplings alone.
+By \eqref{eq:embed} all couplings on the new square are bounded
+by $\beta K_a$ using only levels through $d+b$.
+\leavevmode\phantomsection\label{def:meanblock}
+If $Z_u$ is the mean of block $u$, summing the $D^4$ pairs
+between the blocks gives exactly
+\begin{equation}\label{eq:coarse}
+ c_0\beta a_d K_{A,N}(u-v) Z_u\cdot Z_v
+\end{equation}
+in the new exponent. Before adding these terms the $Z_u$ are
+independent and rotation invariant. Each has mean length at
+least $w$, since its length is at most one.
+
+By Lemma~\ref{lem:wells} the expected squared norm of the new
+mean is at least $(w/2)^2$ times that for the unit-spin torus
+at coupling $Q=c_0\beta a_d(w/2)^2$. Thus the hypotheses
+of Lemma~\ref{lem:hold} and
+\begin{equation}\label{eq:next}
+ c_0\beta a_d(w/2)^2\ge Q_e
+\end{equation}
+suffice to give the new lower bound
+\begin{equation}\label{eq:neww}
+ w'=(w/2)^2 c_e 2^{-\delta m}
+\end{equation}
+on a square of side $DN$. The right side of \eqref{eq:neww}
+is independent of $b$ beyond its minimum value.
+
+\subsection{Choosing all scales at one temperature}
+
+\leavevmode\phantomsection\label{def:stages}
+At step $l=1,2,\ldots$ use $e=e_l=\eps/l$.
+Choose $\beta$ once so that \eqref{eq:next} holds for $d=0$,
+$w=1$ and $e=e_1$. This fixes $B=C_*\beta$ independently of $\rho$.
+Suppose at the start of step $l$ we have fixed $h$ through $d$,
+constructed the corresponding finite model and secured \eqref{eq:next}.
+Extend $h$ horizontally from $d$ to $d+s$ for an integer $s$
+so large that
+\begin{equation}\label{eq:flat}
+ \sum_{j=d+1}^{d+s}\frac1{j a_j}\ge1 .
+\end{equation}
+The harmonic series permits this at any height. Take $s$ also large
+enough for Lemma~\ref{lem:hold} with $m=2s$. Give $h$ slope
+$e$ from $d+s$ to $d+b$, with $b\ge7m$. Then
+$A_j=2^{e(j-s)}\ge2^{e j/2}$ on $[m,b]$ for \eqref{eq:relative}.
+Thus \eqref{eq:neww} applies.
+
+The new bound $w'$ is already determined. Take $b$ so large that
+\eqref{eq:next} holds with $(d+b,w',e_{l+1})$ in place of $(d,w,e)$.
+This is possible since $a_{d+b}=a_d2^{e(b-s)}$. Also require that
+\begin{equation}\label{eq:radius}
+ R_l=\lfloor w'DN/16\rfloor\ge1,\qquad
+ \rho(R_l)\le(w')^2/l
+\end{equation}
+and that the radii strictly increase. These conditions hold for
+all sufficiently large $b$. We can also require
+$h(d+b)>l(1+d+b)^{1-1/l}$, since $e_l>0$. Repeat indefinitely.
+
+
+The profile has slopes tending to zero, so
+$h(t+u)-h(t)\to0$ for every fixed real $u$ as $t\to\infty$.
+This proves slow variation. Its slopes give \eqref{eq:slowkernel}
+and strict radial decrease of $J$. By \eqref{eq:flat}, the
+recurrence and decay arguments in Section~\ref{sec:slow} apply.
+
+\leavevmode\phantomsection\label{def:perfinal}
+Let $g_{\rm per}$ be the correlation in any limiting state of the
+even tori for $\beta K_a$. Each of its pair correlations on the
+square of side $DN$ is at least the corresponding correlation in
+the finite model constructed at step $l$. Embed this fixed square
+in larger tori, initially leaving other sites independent, and
+increase all couplings using \eqref{eq:gin}. Pass to the limit
+holding the square fixed. Thus the average of $g_{\rm per}(x-y)$
+over two independent uniform sites in the square is at least $w'$.
+The proportion with horizontal separation less than $R_l$ is at most
+$2R_l/(DN)\le w'/8$. All other pairs have correlation at most
+$g_{\rm per}(R_l,0)$ by \eqref{eq:axis}. It follows that
+$g_{\rm per}(R_l,0)\ge w'/2$.
+
+By square symmetry and \eqref{eq:axis} the same lower bound holds
+on both coordinate axes out to $R_l$. Join the two axis segments
+using Lemma~\ref{lem:product}, and apply Lemma~\ref{lem:slack} with
+\eqref{eq:kernelcomparison}. We obtain
+\[
+ \min_{\norm{z}_2\le R_l}g(z)\ge
+ \min_{|z|\le R_l}g_{\rm per}(z)\ge (w')^2/4 .
+\]
+Division by $\rho(R_l)$ gives at least $l/4$.
+This completes the proof of Theorem~\ref{thm:slow}.
+
+
+\section{Finite checks of the identities and comparisons}\label{sec:checks}
+
+These checks concern steps in the proofs where a wrong normalization or a
+wrong choice of component would change the conclusion. None is used to
+pass to large distances.
+
+\subsection{Differentiating in the presence of a cusp}
+
+\leavevmode\phantomsection\label{def:quad}
+Sites $0,1,2$ carry variable spins. Sites $3,4$ have frozen
+angles $0.38$ and $-1.1$, respectively. The positions and initial
+speeds in site order are
+\[
+ \big((0,0),(1,0),(0,2),(2,2),(-2,1)\big),\qquad
+ (1,0.74,0.16,0,0).
+\]
+The oriented edges in order of exposure are
+\[
+ (1,0),(0,2),(2,3),(4,0),(2,1),(3,0),(1,4).
+\]
+\leavevmode\phantomsection\label{def:trial}
+For $d=\theta_x-\theta_y$ the smooth factor is
+$(1+\alpha_e\cos(d-\omega_e))^2$. The edge parameters in this
+order are
+\[
+\begin{array}{c|rrrrrrr}
+\alpha & .24&-.16&.35&-.29&.12&-.33&.41\\
+\omega & .13&.41&-1.2&.9&.36&-1.55&.33\\
+\beta & .11&.33&-.24&.57&.08&.49&.22\\
+h & .29&.34&.52&.26&.17&.27&.35
+\end{array}
+\]
+\leavevmode\phantomsection\label{def:factors}
+Put $t=|\sin((d-\beta_e)/2)|$. The smooth, cusp and small
+open factors $\exp(v_e)-1$ are respectively
+$h_e(1+\sin(d+\beta_e))/2$, $h_e\sqrt t$ and
+$0.03h_e(0.15+t)$. On merging two components the new speed is
+zero if either is anchored, and otherwise is the speed at $y$.
+For each grid and each factor the program enumerates all $128$
+graphs in each of two exposure orders. Reversing the order tests the identities only.
+The spatial estimates in Section~\ref{sec:cancel} use the order by
+length.
+
+\leavevmode\phantomsection\label{def:roots}
+Take every variable spin on the same set of $M$th roots of unity, with
+$M=16,19,23$. To see why this checks a derivative identity, fix a graph
+and average over the common rotation of a free component by these roots.
+The remainder factors on its open edges are constant in this average.
+The smooth product has trigonometric degree at most $14$ in the angle.
+In the first derivative test we multiply it by $\sin(\theta_0-0.4)$,
+increasing the bound to $15$. Differentiating the product, once or
+twice, preserves its degree. The mean of a derivative on the grid
+is therefore zero. For mixed derivatives one can do the average in one
+component at a time. This argument does not require exact quadrature
+of the rough density as a function of all the spins.
+
+The largest absolute discrepancy in the $3\cdot3\cdot2=18$ trials was below
+$1.4\cdot 10^{-15}$. The comparisons included \eqref{eq:first},
+\eqref{eq:second}, the component identity \eqref{eq:component}, the
+variance sum \eqref{eq:doob} and the telescoping of the quadratic form.
+For the component check the code sums the absolute errors of the
+individual graphs with their probability weights. Rotating one site
+without regard to open bonds gives a useful control. The largest
+absolute one-site discrepancy in each trial lay between $0.0035$ and $0.073$.
+
+\subsection{Exact checks with variable radii}
+
+\leavevmode\phantomsection\label{def:monomials}
+Multiply \eqref{eq:wells} by both partition functions and expand the
+difference in the separate variables $H_{xy}$. Taking constant Laurent
+coefficients in the angles and exact rational moments of the lengths
+gives an independent check. For a multi-index $(k_e)_e$ of
+edge powers, the program multiplies each coefficient by
+$\prod_e k_e!$ before recording the least and greatest values in
+each row. This positive rescaling preserves the signs. We used all unordered pairs including
+the diagonal, with $r_x=\E_0 R_x/2$. At site $i$, numbered from
+zero, the four product laws have respective marginals
+\leavevmode\phantomsection\label{def:dirac}
+(with $\delta_u$ denoting unit mass at $u$)
+\[
+\begin{aligned}
+ &\delta_{1/(i+1)},\qquad
+ \frac{i+1}{i+2}\delta_0+\frac{1}{i+2}\delta_1,\\
+ &\frac15\delta_{1/(8+i)}+\frac1{10}\delta_{1/2}+\frac7{10}\delta_1,
+ \qquad \frac{99}{100}\delta_0+\frac1{200}(\delta_{1/2}+\delta_1).
+\end{aligned}
+\]
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Sites & Edge variables & Degree through & Pairs & Checks over four priors\\
+\midrule
+3 & 3 & 10 & 6 & $4\cdot 6\cdot\binom{13}{3}=6\,864$\\[3pt]
+4 & 6 & 6 & 10 & $4\cdot10\cdot\binom{12}{6}=36\,960$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the $43\,824$ coefficients, $6\,592$ were positive and the rest
+vanished. Substituting $3\E_0 R_x/2$ for $r_x$ in the deterministic
+three-site test gave $84$ negative coefficients out of $336$ through
+degree five. Already the diagonal term at degree zero detects this error.
+
+For the fold \eqref{eq:fold} we enumerated unordered pairs of distinct
+coordinate positions on cycles of lengths $4,6,8,12,16,32,64,128,256,512$
+with block sides $D=1,3,8,16$. Add the maximal within-block offset
+$D-1$ to the distance of the two block origins. The largest ratio of
+this sum to $D$ times the cycle distance was $47/16$, below three.
+In the usual linear order $43\,970$ of the $697\,324$ comparisons
+violate the bound.
+
+
+\section{Open problems}\label{sec:open}
+
+\paragraph{Which recurrent interactions force power decay?}
+The proof needs the logarithm of the shell factor to be small compared
+with $K/D_k$ in \eqref{eq:slack}, uniformly from some starting index
+$k$ onward. Slow variation gives no such comparison by itself.
+For decreasing radial kernels satisfying \eqref{eq:slowkernel}
+and \eqref{eq:sv} with recurrent walk, characterize those for
+which at every $B>0$ the free plane-rotator correlation satisfies
+$g(z)\le C(1+|z|)^{-\eta}$ for some $C,\eta>0$ depending on
+the kernel and $B$.
+
+\paragraph{How small is the exponent?}
+Even in Proposition~\ref{prop:xy} the first upper bound on the
+cumulative cost may be very large. \leavevmode\phantomsection\label{def:best}
+For $J(z)=\norm{z}_2^{-4}$, let $\eta_*(B)$ be the supremum of
+$\eta$ for which $\sup_{z\ne0}|z|^\eta g(z)<\infty$ in the free
+plane rotator at coupling $B$. What is the order of $\eta_*(B)$
+as $B\to\infty$?
+
+\paragraph{Can decay be comparable to a logarithmic power?}
+Theorem~\ref{thm:slow} supplies lower bounds on growing intervals
+along selected scales. It does not prescribe an asymptotic equivalent.
+Is there a recurrent kernel satisfying \eqref{eq:slowkernel} and
+\eqref{eq:sv}, a finite $B>0$ and a $\lambda>0$ such that the free
+plane-rotator correlation satisfies
+$g(z)\asymp(\log |z|)^{-\lambda}$ uniformly for all sufficiently
+large $|z|$?
+
+\paragraph{What happens with three components?}
+The construction in Section~\ref{sec:fold} uses both plane
+rotator monotonicity and an algebraic lower bound for the
+nearest-neighbor model. For integer spin dimension at least three, exponential decay at
+every positive temperature is known for free-boundary correlations
+in the two-dimensional nearest-neighbor model. OpenAI~\cite[Theorem~1.1]{oai}
+treats arbitrary finite subgraphs with bounded nonnegative couplings.
+Ding, Huang and Yang~\cite[Theorem~1.1, (1.4)]{dhy} give the bound
+for pairs in the central half of a square. Does
+Theorem~\ref{thm:slow} still hold for the three-component dot
+product with long-range interactions?
+
+\paragraph{Which boundary information is lost?}
+For a local function of several spins, \eqref{eq:inv} controls its
+response to a common rotation. It leaves the rotation-invariant part
+of that function unchanged. For the finite-range ferromagnetic
+plane rotator in zero field, Bricmont, Fontaine and Landau~\cite{bfl} prove
+uniqueness among translation-invariant equilibrium states in
+the absence of spontaneous magnetization. Messager, Miracle-Sol\'e
+and Pfister~\cite{mmp} give a related differentiability criterion.
+For the inverse-fourth ferromagnetic plane rotator, does every
+bounded rotation-invariant observable $F$ supported on a fixed
+finite set admit constants $C,\eta>0$ at each finite $B>0$ such
+that its expectations under any two exterior configurations
+differ by at most $C R^{-\eta}$ whenever the support is at distance
+at least $R$ from the exterior? Together with rotation invariance
+of all Gibbs states this would imply uniqueness, by averaging
+arbitrary local tests over the rotation group.
+
+\section*{Acknowledgments and funding}
+The starting question is due to Gagnebin and Velenik. The arguments
+build on the rough interaction expansion of Ioffe, Shlosman and
+Velenik, on the correlation inequalities of Ginibre, on the
+infrared bound of Fr\"ohlich, Simon and Spencer and on the rotator
+comparison proved by Dario and Garban. The small exponent in the
+lower construction is supplied by Fr\"ohlich and Spencer. The
+finite-size interpretation in Section~\ref{sec:simple} is motivated
+by the numerical work of Pan, Fan and Deng.
+
+Supported by ERC 101041711, Simons, Convex Nexus Capital,
+ISF 2258/19, ISF 4101/25, and by Axia through the BRAG Research
+Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+Yitzchak Shmalo has an equity interest in Convex Nexus Capital
+and holds a management role there.
+
+\section*{Code and data availability}
+The paper's repository contains the programs in \texttt{code/} and
+the tables in \texttt{data/}.
+The NumPy program \texttt{rotation\_check.py} produces
+\texttt{rotation\_check.csv}. The standard-library program
+\texttt{check\_folded\_blocks.py} produces \texttt{block\_comparison.csv}
+and \texttt{fold\_geometry.csv}. All inputs for
+Section~\ref{sec:checks} are specified in the programs.
+\par\sloppy The source of this paper, the programs and the data are at \url{https://github.com/yspennstate/square-lattice-inverse-fourth-power}. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\fussy
+
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+The author set the research direction. OpenAI Codex (gpt-6.3-astra)
+selected the question, reviewed the literature, formulated the results
+and developed the proofs, including the estimate of the variance under conditioning
+and the folded torus construction. It wrote and ran the programs,
+interpreted the results and prepared and revised the manuscript.
+Two further Codex sessions, separate from the writing session, each reviewed the manuscript on its own, and another Codex session revised the manuscript to answer their reports. Claude Sonnet 5.6 sessions (Anthropic) wrote the task descriptions for these later sessions and checked the revised manuscript.
+The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bis} M. Biskup.
+Reflection positivity and phase transitions in lattice spin models.
+In \emph{Methods of Contemporary Mathematical Statistical Physics},
+Lecture Notes in Mathematics \textbf{1970}, Springer (2009).
+\href{https://arxiv.org/abs/math-ph/0610025}{arXiv:math-ph/0610025}.
+
+\bibitem{bpk} C. A. Bonato, J. F. Perez and A. Klein.
+\href{https://doi.org/10.1007/BF01020779}{The Mermin--Wagner
+phenomenon and cluster properties of one- and two-dimensional systems}.
+\emph{J. Stat. Phys.} \textbf{29}, 159--175 (1982).
+
+\bibitem{bfl} J. Bricmont, J. R. Fontaine and L. J. Landau.
+\href{https://doi.org/10.1007/BF01614213}{On the uniqueness of the
+equilibrium state for plane rotators}.
+\emph{Commun. Math. Phys.} \textbf{56}, 281--296 (1977).
+
+\bibitem{bru} P. Bruno.
+Absence of spontaneous magnetic order at non-zero temperature in
+one- and two-dimensional Heisenberg and XY systems with long-range
+interactions.
+\href{https://arxiv.org/abs/cond-mat/0105129}{arXiv:cond-mat/0105129}.
+
+\bibitem{dg} P. Dario and C. Garban.
+\href{https://doi.org/10.1007/s00220-025-05269-7}{Phase transitions
+for the XY model in non-uniformly elliptic and Poisson--Voronoi
+environments}.
+\emph{Commun. Math. Phys.} \textbf{406}, article 101 (2025).
+
+\bibitem{dhy} J. Ding, F. Huang and P. Yang.
+Exponential decay for the two-dimensional Heisenberg model.
+\href{https://arxiv.org/abs/2611.04908}{arXiv:2611.04908}.
+
+\bibitem{fei} F. D. Fei.
+Algebraic decay of correlations in the two-dimensional XY model
+with inverse-fourth interactions.
+\href{https://www.alphaxiv.org/abs/2612.xy-model-inverse-fourth-correlationsv1.pdf}{alphaXiv preprint, v1},
+18 December 2026. \href{https://doi.org/10.83249/bb5t-c692}{doi:10.83249/bb5t-c692}.
+
+\bibitem{fj} M. E. Fisher and D. Jasnow.
+\href{https://doi.org/10.1103/PhysRevB.3.907}{Decay of order in
+isotropic systems of restricted dimensionality. II. Spin systems}.
+\emph{Phys. Rev. B} \textbf{3}, 907--924 (1971).
+
+\bibitem{fils} J. Fr\"ohlich, R. Israel, E. H. Lieb and B. Simon.
+\href{https://math.caltech.edu/SimonPapers/93.pdf}{Phase
+transitions and reflection positivity. I. General theory and
+long range lattice models}.
+\emph{Commun. Math. Phys.} \textbf{62}, 1--34 (1978).
+
+\bibitem{fss} J. Fr\"ohlich, B. Simon and T. Spencer.
+\href{https://doi.org/10.1007/BF01608557}{Infrared bounds, phase
+transitions and continuous symmetry breaking}.
+\emph{Commun. Math. Phys.} \textbf{50}, 79--95 (1976).
+
+\bibitem{fs} J. Fr\"ohlich and T. Spencer.
+\href{https://doi.org/10.1007/BF01208273}{The Kosterlitz--Thouless
+transition in two-dimensional Abelian spin systems and the Coulomb gas}.
+\emph{Commun. Math. Phys.} \textbf{81}, 527--602 (1981).
+\href{https://archives.ihes.fr/files/original/180af1aac0e6dd08be39681de5d68792.pdf\#page=20}{Preprint, Theorem C, p.~18}.
+
+\bibitem{gia} G. Giachetti.
+Vortex screening and the fate of the BKT transition with long-range
+couplings. \href{https://arxiv.org/abs/2610.10171}{arXiv:2610.10171}.
+
+\bibitem{gtrd} G. Giachetti, A. Trombettoni, S. Ruffo and N. Defenu.
+BKT transitions in classical and quantum long-range systems.
+\href{https://arxiv.org/abs/2201.03650}{arXiv:2201.03650}.
+
+\bibitem{gin} J. Ginibre.
+\href{https://doi.org/10.1007/BF01646537}{General formulation of
+Griffiths' inequalities}.
+\emph{Commun. Math. Phys.} \textbf{16}, 310--328 (1970).
+
+\bibitem{gv} M. Gagnebin and Y. Velenik.
+\href{https://doi.org/10.1007/s00220-014-2075-0}{Upper bound on the
+decay of correlations in a general class of $O(N)$-symmetric models}.
+\emph{Commun. Math. Phys.} \textbf{332}, 1235--1255 (2014).
+\href{https://arxiv.org/pdf/1309.2432\#page=5}{Preprint, Section 1.4}.
+
+\bibitem{isv} D. Ioffe, S. Shlosman and Y. Velenik.
+\href{https://doi.org/10.1007/s002200200627}{2D models of
+statistical physics with continuous symmetry: the case of singular
+interactions}.
+\emph{Commun. Math. Phys.} \textbf{226}, 433--454 (2002).
+
+\bibitem{lt} B. Lees and L. Taggi.
+Site-monotonicity properties for reflection positive measures with
+applications to quantum spin systems.
+\href{https://arxiv.org/abs/2002.12666}{arXiv:2002.12666}.
+
+\bibitem{ms} O. A. McBryan and T. Spencer.
+\href{https://doi.org/10.1007/BF01609854}{On the decay of
+correlations in $SO(n)$-symmetric ferromagnets}.
+\emph{Commun. Math. Phys.} \textbf{53}, 299--302 (1977).
+
+\bibitem{mmp} A. Messager, S. Miracle-Sol\'e and C.-E. Pfister.
+\href{https://doi.org/10.1007/BF01624786}{Correlation inequalities
+and uniqueness of the equilibrium state for the plane rotator
+ferromagnetic model}.
+\emph{Commun. Math. Phys.} \textbf{58}, 19--29 (1978).
+
+\bibitem{mmr} A. Messager, S. Miracle-Sol\'e and J. Ruiz.
+\href{https://numdam.org/item/AIHPA_1984__40_1_85_0.pdf}{Upper
+bounds on the decay of correlations in $SO(N)$-symmetric spin
+systems with long range interactions}.
+\emph{Ann. Inst. H. Poincar\'e Phys. Th\'eor.}
+\textbf{40}, 85--96 (1984).
+
+\bibitem{oai} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Exponential-decay-in-two-dimensional-classical-On-models-September-23-2026}{Exponential decay in two-dimensional classical $O(n)$ models}.
+Preprint, 23 September 2026.
+
+\bibitem{pan} X. Pan, Z. Fan and Y. Deng.
+Logarithmic quasi-long-range order and novel continuous phase
+transition in the two-dimensional $XY$ model with $1/r^4$
+interaction. \href{https://arxiv.org/abs/2609.39267}{arXiv:2609.39267}
+(2026).
+
+\bibitem{pdd} X. Pan, C. Ding and Y. Deng.
+Renormalization-group analysis of two-dimensional long-range XY
+models with $p$-fold anisotropy: the $\sigma=2$ boundary.
+\href{https://arxiv.org/abs/2611.29362}{arXiv:2611.29362}.
+
+\bibitem{pf} C.-E. Pfister.
+\href{https://doi.org/10.1007/BF01942060}{On the symmetry of the
+Gibbs states in two-dimensional lattice systems}.
+\emph{Commun. Math. Phys.} \textbf{79}, 181--188 (1981).
+
+\bibitem{wwk} L. Walther, J. Willsher and J. Knolle.
+Persistence of the Berezinskii--Kosterlitz--Thouless transition with
+long-range couplings.
+\href{https://arxiv.org/abs/2511.07305}{arXiv:2511.07305}.
+
+\bibitem{yao} D. Yao, T. Xiao, C. Zhang, Y. Deng and Z. Fan.
+The nonclassical regime of the two-dimensional long-range XY model:
+a comprehensive Monte Carlo study.
+\href{https://arxiv.org/abs/2411.01811}{arXiv:2411.01811}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+Each section number opens the section. The page link opens the equation or
+passage defining the entry. Quantities used with different meanings are listed
+in their own contexts.
+\par\medskip
+\small
+\setlength{\tabcolsep}{4.3pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.48\linewidth}rr@{}}
+\toprule
+Symbol or term & Meaning & Section & Definition \\
+\midrule
+\endfirsthead
+\toprule
+Symbol or term & Meaning & Section & Definition \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\endlastfoot
+$\Z,\Z^2,x,y$ & Integers, square lattice and lattice sites. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:lattice]{p.~\pageref*{def:lattice}}} \\[3pt]
+$|x|,d(x,y),\cB(x,R)$ & Maximum norm, distance and open ball of radius $R$. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:lattice]{p.~\pageref*{def:lattice}}} \\[3pt]
+$|D|$ & Number of sites in a finite set $D$. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:lattice]{p.~\pageref*{def:lattice}}} \\[3pt]
+$n,\R^n,\sph^{n-1}$ & Spin dimension, Euclidean space and unit sphere. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:lattice]{p.~\pageref*{def:lattice}}} \\[3pt]
+$s_x,\sigma,\SO(n)$ & Site spin, uniform probability and proper rotation group. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:lattice]{p.~\pageref*{def:lattice}}} \\[3pt]
+$\lfloor u\rfloor,\lceil u\rceil$ & Greatest integer below or equal to $u$ and least integer above or equal to $u$. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:lattice]{p.~\pageref*{def:lattice}}} \\[3pt]
+$\log,\log_2$ & Natural and base-two logarithms. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:lattice]{p.~\pageref*{def:lattice}}} \\[3pt]
+XY model & Plane rotators with cosine pair interactions. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:xyname]{p.~\pageref*{def:xyname}}} \\[3pt]
+$a_j,j,p,C_a$ & Nondecreasing shell bounds, shell index and growth parameters. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:envelope]{p.~\pageref*{def:envelope}}} \\[3pt]
+$z,\wt(z),j(z)$ & Displacement, spatial weight and dyadic shell. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[eq:envelope]{p.~\pageref*{eq:envelope}}} \\[3pt]
+$e=(x,y),\wt_e,F_e$ & Oriented representative of an unordered bond, its weight and its interaction function. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:oriented]{p.~\pageref*{def:oriented}}} \\[3pt]
+$s_x\cdot s_y$ & Euclidean scalar product of two spins. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[thm:sharp]{p.~\pageref*{thm:sharp}}} \\[3pt]
+$g$ & A simultaneous proper rotation. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:oriented]{p.~\pageref*{def:oriented}}} \\[3pt]
+$\Lambda,\xi$ & Finite set of fluctuating sites and fixed exterior spins. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:spec]{p.~\pageref*{def:spec}}} \\[3pt]
+$\Prob,\E$ & Gibbs probability and expectation, extended to auxiliary variables when present. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:spec]{p.~\pageref*{def:spec}}} \\[3pt]
+$\dd\sigma$ & Integration against normalized surface area. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[eq:gibbs]{p.~\pageref*{eq:gibbs}}} \\[3pt]
+Gibbs state & Infinite law with the indicated conditional probabilities. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:gibbsstate]{p.~\pageref*{def:gibbsstate}}} \\[3pt]
+Recurrence criterion & Divergence of the reciprocal series for the radial envelope. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[eq:rec]{p.~\pageref*{eq:rec}}} \\[3pt]
+$R$ & Radius of a ball of fluctuating spins. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:power]{p.~\pageref*{def:power}}} \\[3pt]
+$f,\norm{f}_\infty$ & Test of one spin and its supremum norm. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[eq:tv]{p.~\pageref*{eq:tv}}} \\[3pt]
+$C,\eta$ & Uniform finite prefactor and positive decay exponent. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:power]{p.~\pageref*{def:power}}} \\[3pt]
+Total variation & Supremum over tests bounded by one, without a factor of one half. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[eq:tv]{p.~\pageref*{eq:tv}}} \\[3pt]
+$G$ & Bounded test of spins outside the ball. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[eq:mixed]{p.~\pageref*{eq:mixed}}} \\[3pt]
+$B,J$ & Coupling and nonnegative kernel in the ordered example. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[thm:sharp]{p.~\pageref*{thm:sharp}}} \\[3pt]
+Long-range order & Uniformly positive two-point correlation in the example. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[eq:lro]{p.~\pageref*{eq:lro}}} \\[3pt]
+$\eps,\rho(R)$ & Allowed change in the spatial power and an arbitrary positive target rate tending to zero. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[thm:slow]{p.~\pageref*{thm:slow}}} \\[3pt]
+$\norm{z}_2,a(r)$ & Euclidean lattice length and continuous radial enhancement in the slow example. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[eq:slowkernel]{p.~\pageref*{eq:slowkernel}}} \\[3pt]
+Slow variation, regular variation & Ratio limit one for the multiplier, which gives ratio $c^{-4}$ for the interaction. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[eq:sv]{p.~\pageref*{eq:sv}}} \\[3pt]
+$c$ & Fixed positive dilation in the definition of slow variation. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[eq:sv]{p.~\pageref*{eq:sv}}} \\[3pt]
+$g(z),R_l$ & Free pair correlation and a sequence of radii of slow decay. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:slowlaw]{p.~\pageref*{def:slowlaw}}} \\[3pt]
+$\lambda,p,\log^{(k)}$ & Decay exponent, iteration depth and logarithm iterated $k$ times in the earlier bounds. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:logs]{p.~\pageref*{def:logs}}} \\[3pt]
+$c,C,\lesssim,\asymp$ & Positive constants, upper comparison and two-sided comparison. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:constants]{p.~\pageref*{def:constants}}} \\[3pt]
+$c',C',o(1)$ & Additional constants and a quantity that vanishes in the limit. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:constants]{p.~\pageref*{def:constants}}} \\[3pt]
+$L(r)$ & Shell factor at distance $r$. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:constants]{p.~\pageref*{def:constants}}} \\[3pt]
+$\lambda,C_\lambda$ & Arbitrarily small positive growth exponent and corresponding prefactor. & \hyperref[sec:main]{\S\,\ref*{sec:main}} & \mbox{\hyperref[def:constants]{p.~\pageref*{def:constants}}} \\[3pt]
+$\theta_x,J_{xy},\gamma_{xy}$ & Rotator angle, signed coupling and bond phase in the direct proof. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[eq:xyonly]{p.~\pageref*{eq:xyonly}}} \\[3pt]
+$o,r,\iu$ & Observation site, ball radius and imaginary unit. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[def:xyball]{p.~\pageref*{def:xyball}}} \\[3pt]
+$B$ & Uniform bound on the rescaled cosine couplings. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[eq:xyonly]{p.~\pageref*{eq:xyonly}}} \\[3pt]
+$p_j$ & Worst absolute mean of a single unit complex spin at level $j$. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[def:xmajor]{p.~\pageref*{def:xmajor}}} \\[3pt]
+$A_m,u_k$ & Cumulative cost and decreasing bound on the spin mean in the direct proof. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[eq:xyc]{p.~\pageref*{eq:xyc}}} \\[3pt]
+$k,H,l,m,\psi_m,c_m,\phi$ & Input level, margin, final and individual levels, tent, weights and rotation speed in the direct proof. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[def:xtent]{p.~\pageref*{def:xtent}}} \\[3pt]
+$V,\partial_\phi,Z$ & Gibbs exponent, directional derivative and its negative $Z=-\partial_\phi V$. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[def:xtent]{p.~\pageref*{def:xtent}}} \\[3pt]
+$Z^{(i)},Z^{(k)}$ & Score omitting bonds meeting the inner ball at level $i$, up to level $k$. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[def:xcut]{p.~\pageref*{def:xcut}}} \\[3pt]
+$D$ & Reciprocal sum needed for one step of the direct proof. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[def:xstop]{p.~\pageref*{def:xstop}}} \\[3pt]
+$N,M_N,\eta'$ & Torus side, mean spin and any reduced exponent in the direct proof. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[def:xyperiodic]{p.~\pageref*{def:xyperiodic}}} \\[3pt]
+$C(r),\eta_\ell,\sim$ & Predicted spin correlation, logarithmic exponent and asymptotic equivalence. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[def:prediction]{p.~\pageref*{def:prediction}}} \\[3pt]
+$\sigma,p$ & Tail exponent above two and order of the symmetry-breaking field in the physical models. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[def:decayexp]{p.~\pageref*{def:decayexp}}} \\[3pt]
+$J_{\rm LR}$ & Strength of the non-nearest part in the row normalization. & \hyperref[sec:simple]{\S\,\ref*{sec:simple}} & \mbox{\hyperref[def:normalization]{p.~\pageref*{def:normalization}}} \\[3pt]
+$\widetilde a_j$ & Shell majorant with bounded successive ratios, used on the decay side. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[eq:regular]{p.~\pageref*{eq:regular}}} \\[3pt]
+Frozen sites & Exterior sites carrying fixed spin values. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:frozen]{p.~\pageref*{def:frozen}}} \\[3pt]
+$\alpha,\mu$ & Small approximation parameter and mean degree of the dominating graph. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:split]{p.~\pageref*{def:split}}} \\[3pt]
+$H_e,v_e$ & Smooth part and nonnegative remainder of one log weight. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[eq:split]{p.~\pageref*{eq:split}}} \\[3pt]
+$H$ & Sum of all smooth log weights. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:smoothsum]{p.~\pageref*{def:smoothsum}}} \\[3pt]
+$A$ & Random set of open bonds in the expansion. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:open]{p.~\pageref*{def:open}}} \\[3pt]
+$p_e$ & Conditional probability that bond $e$ is open. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[eq:prob]{p.~\pageref*{eq:prob}}} \\[3pt]
+$\E_A$ & Conditional expectation over the graph given the spins. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:marks]{p.~\pageref*{def:marks}}} \\[3pt]
+Uniform marks & Independent uniform variables implementing the opening probabilities. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:marks]{p.~\pageref*{def:marks}}} \\[3pt]
+Anchored component & Connected open component containing at least one frozen site. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:anchor]{p.~\pageref*{def:anchor}}} \\[3pt]
+Free component & Open component containing no frozen site. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:anchor]{p.~\pageref*{def:anchor}}} \\[3pt]
+$\phi_i,t_i$ & Initial deterministic speed and speed after all bond decisions at site $i$. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:speed]{p.~\pageref*{def:speed}}} \\[3pt]
+Representative & A site in a component whose initial speed equals its assigned speed. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:speed]{p.~\pageref*{def:speed}}} \\[3pt]
+Exposure order & Increasing bond length with a fixed rule for ties. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:speed]{p.~\pageref*{def:speed}}} \\[3pt]
+$T,\theta,\partial_i,\partial_u$ & Generator, angle, site derivative and combined rotation derivative. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:score]{p.~\pageref*{def:score}}} \\[3pt]
+$e^{\theta T}$ & Coordinate rotation through angle $\theta$. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:score]{p.~\pageref*{def:score}}} \\[3pt]
+$b_i$ & Site torque from the smooth exponent. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[eq:form]{p.~\pageref*{eq:form}}} \\[3pt]
+$Q(u,v),q_e$ & Mixed negative second derivative and its single-bond coefficient. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[eq:form]{p.~\pageref*{eq:form}}} \\[3pt]
+$S,Z,\tau_i$ & Rotation score, conditional mean score and conditional mean speed. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[eq:score]{p.~\pageref*{eq:score}}} \\[3pt]
+Score & Negative derivative of the smooth exponent along the final speeds. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[eq:score]{p.~\pageref*{eq:score}}} \\[3pt]
+$F$ & A smooth spin observable. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[lem:score]{p.~\pageref*{lem:score}}} \\[3pt]
+$\var_A$ & Conditional variance given all spins. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[eq:second]{p.~\pageref*{eq:second}}} \\[3pt]
+$b(D),Q(D),W(D)$ & Total torque, rotation form and compensated form of a set. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[eq:setform]{p.~\pageref*{eq:setform}}} \\[3pt]
+$\one_D,\one$ & Set and event indicators. & \hyperref[sec:graph]{\S\,\ref*{sec:graph}} & \mbox{\hyperref[def:indicator]{p.~\pageref*{def:indicator}}} \\[3pt]
+$\mathcal C_x,N_x,L_x$ & Dominating component at $x$, its cardinality and its radius. & \hyperref[sec:component]{\S\,\ref*{sec:component}} & \mbox{\hyperref[def:domgraph]{p.~\pageref*{def:domgraph}}} \\[3pt]
+Dominating graph & Independent bond graph containing the open graph under the common marks. & \hyperref[sec:component]{\S\,\ref*{sec:component}} & \mbox{\hyperref[def:domgraph]{p.~\pageref*{def:domgraph}}} \\[3pt]
+$h,C_h$ & Moment order and constant allowed to depend on it. & \hyperref[sec:component]{\S\,\ref*{sec:component}} & \mbox{\hyperref[eq:tail]{p.~\pageref*{eq:tail}}} \\[3pt]
+$g,s,t$ & Offspring generating function, test point and exponential moment base in the exploration proof. & \hyperref[sec:component]{\S\,\ref*{sec:component}} & \mbox{\hyperref[def:branch]{p.~\pageref*{def:branch}}} \\[3pt]
+$\cD,\norm{z}_1$ & Nearest-neighbor energy of the initial speeds and the coordinate sum norm. & \hyperref[sec:component]{\S\,\ref*{sec:component}} & \mbox{\hyperref[def:energy]{p.~\pageref*{def:energy}}} \\[3pt]
+$u,v$ & Fixed lattice displacements in the translation estimate. & \hyperref[sec:component]{\S\,\ref*{sec:component}} & \mbox{\hyperref[eq:translate]{p.~\pageref*{eq:translate}}} \\[3pt]
+$t_i^-$ & Speed just before the bond under consideration is examined. & \hyperref[sec:component]{\S\,\ref*{sec:component}} & \mbox{\hyperref[def:earlier]{p.~\pageref*{def:earlier}}} \\[3pt]
+$r,\dist,\Lambda^c$ & Bond length, distance to a set and exterior of the volume. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}} & \mbox{\hyperref[def:internal]{p.~\pageref*{def:internal}}} \\[3pt]
+$\mathcal I$ & Bonds with both endpoints at least four bond lengths from the exterior. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}} & \mbox{\hyperref[def:internal]{p.~\pageref*{def:internal}}} \\[3pt]
+$B_e,\delta_e$ & Earlier open component of the first endpoint and initial speed difference across the bond. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}} & \mbox{\hyperref[def:internal]{p.~\pageref*{def:internal}}} \\[3pt]
+$h_e$ & Vector increment of speeds when the current bond is set open. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}} & \mbox{\hyperref[def:change]{p.~\pageref*{def:change}}} \\[3pt]
+$M,L_*,d_*$ & Sum of the two truncated dominating sizes, larger radius and a fixed moment order. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}} & \mbox{\hyperref[def:radii]{p.~\pageref*{def:radii}}} \\[3pt]
+$S_e^+,S_e^-,\E_{>e}$ & Scores with a bond open and closed and the average over later bonds. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}} & \mbox{\hyperref[def:toggle]{p.~\pageref*{def:toggle}}} \\[3pt]
+$D_e,d_e$ & Conditional difference of scores and its leading approximation. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}} & \mbox{\hyperref[def:toggle]{p.~\pageref*{def:toggle}}} \\[3pt]
+Martingale variance decomposition & Sum of the second moments of the successive changes of conditional mean. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}} & \mbox{\hyperref[eq:doob]{p.~\pageref*{eq:doob}}} \\[3pt]
+Exceptional decision & Earlier coincidence, anchoring of the first component or later contact. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}} & \mbox{\hyperref[def:exceptional]{p.~\pageref*{def:exceptional}}} \\[3pt]
+$M',L'$ & Sum of sizes and larger radius at both endpoints in the full domination with the selected bond absent. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}} & \mbox{\hyperref[def:exception]{p.~\pageref*{def:exception}}} \\[3pt]
+$\mathcal X$ & Enlarged exceptional event, independent of the tie convention. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}} & \mbox{\hyperref[def:exception]{p.~\pageref*{def:exception}}} \\[3pt]
+$P_j$ & Largest one-site variation at radius $2^j$ over admissible laws and exterior data, extended constantly to negative indices. & \hyperref[sec:cancel]{\S\,\ref*{sec:cancel}} & \mbox{\hyperref[def:profile]{p.~\pageref*{def:profile}}} \\[3pt]
+$V$ & Ball excised around the second endpoint of the internal bond. & \hyperref[sec:cancel]{\S\,\ref*{sec:cancel}} & \mbox{\hyperref[def:cutout]{p.~\pageref*{def:cutout}}} \\[3pt]
+$\bar p_e$ & Uniform mean of the conditional open probability over one endpoint. & \hyperref[sec:cancel]{\S\,\ref*{sec:cancel}} & \mbox{\hyperref[def:meanp]{p.~\pageref*{def:meanp}}} \\[3pt]
+$W^{(V)}$ & Compensated form recomputed after excising the second ball. & \hyperref[sec:cancel]{\S\,\ref*{sec:cancel}} & \mbox{\hyperref[def:cutform]{p.~\pageref*{def:cutform}}} \\[3pt]
+Excision & Removal of sites, their incident smooth terms and their bond decisions. & \hyperref[sec:cancel]{\S\,\ref*{sec:cancel}} & \mbox{\hyperref[def:cutform]{p.~\pageref*{def:cutform}}} \\[3pt]
+$o,m,\psi_m$ & Center, dyadic level and tent speed at that level. & \hyperref[sec:tents]{\S\,\ref*{sec:tents}} & \mbox{\hyperref[def:tent]{p.~\pageref*{def:tent}}} \\[3pt]
+$m_0,l,c_m$ & First and last levels and weights of the tents. & \hyperref[sec:tents]{\S\,\ref*{sec:tents}} & \mbox{\hyperref[def:margin]{p.~\pageref*{def:margin}}} \\[3pt]
+$\raw_m$ & Cumulative weighted variation through level $m$, plus one. & \hyperref[sec:tents]{\S\,\ref*{sec:tents}} & \mbox{\hyperref[eq:tent]{p.~\pageref*{eq:tent}}} \\[3pt]
+$P_{j-3}$ & Variation bound three levels below the bond shell, with negative indices set to zero level. & \hyperref[sec:tents]{\S\,\ref*{sec:tents}} & \mbox{\hyperref[def:shiftedprofile]{p.~\pageref*{def:shiftedprofile}}} \\[3pt]
+$d_0$ & Extra margin in levels between the last tent and the boundary. & \hyperref[sec:tents]{\S\,\ref*{sec:tents}} & \mbox{\hyperref[def:margin]{p.~\pageref*{def:margin}}} \\[3pt]
+$m'$ & Second tent level in a mixed energy term. & \hyperref[sec:tents]{\S\,\ref*{sec:tents}} & \mbox{\hyperref[eq:mixedtent]{p.~\pageref*{eq:mixedtent}}} \\[3pt]
+$\ell^2$ & Square-summable functions with counting measure on the lattice. & \hyperref[sec:tents]{\S\,\ref*{sec:tents}} & \mbox{\hyperref[def:ell]{p.~\pageref*{def:ell}}} \\[3pt]
+$R,u,Z_u$ & Radius of constant unit speed, radius excised and resulting conditional mean score. & \hyperref[sec:tents]{\S\,\ref*{sec:tents}} & \mbox{\hyperref[def:local]{p.~\pageref*{def:local}}} \\[3pt]
+$\ell_R$ & Tail loss in the localization bound, equal to one in the shortened system. & \hyperref[sec:tents]{\S\,\ref*{sec:tents}} & \mbox{\hyperref[def:local]{p.~\pageref*{def:local}}} \\[3pt]
+$U_k,k,i,P_i$ & Decreasing majorant at level $k$ using the variation at each level $i\le k$. & \hyperref[sec:contract]{\S\,\ref*{sec:contract}} & \mbox{\hyperref[eq:U]{p.~\pageref*{eq:U}}} \\[3pt]
+$H_0,h(k)$ & Constant part and total size of the margin at level $k$. & \hyperref[sec:contract]{\S\,\ref*{sec:contract}} & \mbox{\hyperref[eq:h]{p.~\pageref*{eq:h}}} \\[3pt]
+$C_0$ & Required reciprocal sum for a contraction. & \hyperref[sec:contract]{\S\,\ref*{sec:contract}} & \mbox{\hyperref[eq:contract]{p.~\pageref*{eq:contract}}} \\[3pt]
+$\norm{Z}_2$ & Root mean square of the conditional mean score. & \hyperref[sec:contract]{\S\,\ref*{sec:contract}} & \mbox{\hyperref[eq:choice]{p.~\pageref*{eq:choice}}} \\[3pt]
+$Z_{2^k}$ & Conditional mean score after excision at radius $2^k$. & \hyperref[sec:contract]{\S\,\ref*{sec:contract}} & \mbox{\hyperref[def:telescoping]{p.~\pageref*{def:telescoping}}} \\[3pt]
+$\omega,G_0$ & Localization error at the starting level and a centered one-spin test. & \hyperref[sec:contract]{\S\,\ref*{sec:contract}} & \mbox{\hyperref[def:small]{p.~\pageref*{def:small}}} \\[3pt]
+$F_\theta$ & Centered angular primitive of the one-spin test. & \hyperref[sec:contract]{\S\,\ref*{sec:contract}} & \mbox{\hyperref[eq:primitive]{p.~\pageref*{eq:primitive}}} \\[3pt]
+Haar probability & Probability on the rotation group invariant under translations. & \hyperref[sec:contract]{\S\,\ref*{sec:contract}} & \mbox{\hyperref[def:haar]{p.~\pageref*{def:haar}}} \\[3pt]
+$\nu$ & Exponent controlling the cumulative cost and shell factor at selected indices. & \hyperref[sec:start]{\S\,\ref*{sec:start}} & \mbox{\hyperref[eq:good]{p.~\pageref*{eq:good}}} \\[3pt]
+$Y_j$ & Sum of the cumulative cost and the current shell factor. & \hyperref[sec:start]{\S\,\ref*{sec:start}} & \mbox{\hyperref[def:ysum]{p.~\pageref*{def:ysum}}} \\[3pt]
+$D_k,C_1,c_1$ & Bound at the chosen level, length constant per contraction and resulting decay constant. & \hyperref[sec:start]{\S\,\ref*{sec:start}} & \mbox{\hyperref[def:seed]{p.~\pageref*{def:seed}}} \\[3pt]
+$K,q,C_2$ & Output level, number of levels used in one step and required separation constant. & \hyperref[sec:restore]{\S\,\ref*{sec:restore}} & \mbox{\hyperref[prop:restore]{p.~\pageref*{prop:restore}}} \\[3pt]
+$i,C_3$ & Level of the two smaller balls and constant in the restoration error. & \hyperref[sec:restore]{\S\,\ref*{sec:restore}} & \mbox{\hyperref[eq:restore]{p.~\pageref*{eq:restore}}} \\[3pt]
+$T_0,r_0$ & Radius of the conditioned volume and cutoff on bond lengths. & \hyperref[sec:restore]{\S\,\ref*{sec:restore}} & \mbox{\hyperref[def:rest]{p.~\pageref*{def:rest}}} \\[3pt]
+$a_K$ & Envelope multiplier at the output level bounding the tail cost. & \hyperref[sec:restore]{\S\,\ref*{sec:restore}} & \mbox{\hyperref[def:tailcost]{p.~\pageref*{def:tailcost}}} \\[3pt]
+$t,\E_t,\Cov_t$ & Fraction of the omitted log weights restored, expectation and covariance during interpolation. & \hyperref[sec:restore]{\S\,\ref*{sec:restore}} & \mbox{\hyperref[def:interpolate]{p.~\pageref*{def:interpolate}}} \\[3pt]
+$D$ & Radius of each of the two separated balls in the restoration argument. & \hyperref[sec:restore]{\S\,\ref*{sec:restore}} & \mbox{\hyperref[def:discard]{p.~\pageref*{def:discard}}} \\[3pt]
+$V_0,V_x$ & Balls at the observation site and at the interior endpoint. & \hyperref[sec:restore]{\S\,\ref*{sec:restore}} & \mbox{\hyperref[def:twoballs]{p.~\pageref*{def:twoballs}}} \\[3pt]
+$v$ & Bound on the absolute change in the log weight on deleting cross interactions. & \hyperref[sec:restore]{\S\,\ref*{sec:restore}} & \mbox{\hyperref[def:ratio]{p.~\pageref*{def:ratio}}} \\[3pt]
+$\zeta,c_2$ & Exponential rate per dyadic level and its small numerator. & \hyperref[sec:limit]{\S\,\ref*{sec:limit}} & \mbox{\hyperref[def:fixedq]{p.~\pageref*{def:fixedq}}} \\[3pt]
+$D,s$ & Support of a local observable and number of tents in the proof of invariance. & \hyperref[sec:limit]{\S\,\ref*{sec:limit}} & \mbox{\hyperref[def:joint]{p.~\pageref*{def:joint}}} \\[3pt]
+$\lambda_J(q),q,|q|$ & Spatial Fourier symbol, frequency vector and its maximum norm. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[eq:symbol]{p.~\pageref*{eq:symbol}}} \\[3pt]
+$\dd\mu(q),k$ & Normalized frequency area and frequency shell index. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:freq]{p.~\pageref*{def:freq}}} \\[3pt]
+$\lambda_{\wt}$ & Fourier symbol for the walk envelope before normalization. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:walk]{p.~\pageref*{def:walk}}} \\[3pt]
+$\gamma(q),t$ & One-step characteristic function and discount per step. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:walk]{p.~\pageref*{def:walk}}} \\[3pt]
+$b_j,K_b$ & Lower sequence with bounded ratios and comparison kernel formed from product exponentials. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[eq:coeff]{p.~\pageref*{eq:coeff}}} \\[3pt]
+$\lambda_{K_b}$ & Symbol for the comparison kernel in the ordered example. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[eq:mixlower]{p.~\pageref*{eq:mixlower}}} \\[3pt]
+$N,\Torus,K_{b,N}$ & Even side, square torus and sum over translates of the comparison kernel. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:torus]{p.~\pageref*{def:torus}}} \\[3pt]
+Periodization & Sum of the interaction over translates by integer multiples of the side. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:torus]{p.~\pageref*{def:torus}}} \\[3pt]
+$\E_N,\mathcal K_N$ & Periodic expectation and set of allowed frequencies. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:torus]{p.~\pageref*{def:torus}}} \\[3pt]
+$\widehat f(q),\iu$ & Unnormalized Fourier transform of a site array and imaginary unit. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:torus]{p.~\pageref*{def:torus}}} \\[3pt]
+$f,f_x,\pi$ & Real site array, its value at $x$ and the circle constant in the frequency grid. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:torus]{p.~\pageref*{def:torus}}} \\[3pt]
+$\norm{\cdot}_2$ & Euclidean norm of a spin vector or weighted sum of them. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:euclid]{p.~\pageref*{def:euclid}}} \\[3pt]
+$g_N(d,y),d,y$ & Periodic pair correlation and integer displacement coordinates in the reflection comparison. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[eq:axis]{p.~\pageref*{eq:axis}}} \\[3pt]
+$\vartheta,s,v,x,x'$ & Reflection, depth sum, inverse range and sites in the open half. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:reflect]{p.~\pageref*{def:reflect}}} \\[3pt]
+$w,r$ & One-dimensional frequency and integer coordinate in the Poisson kernel. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:poisson]{p.~\pageref*{def:poisson}}} \\[3pt]
+Reflection positivity & Positivity of the bilinear form on a half and its reflected copy. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:rp]{p.~\pageref*{def:rp}}} \\[3pt]
+$F,G,\vartheta G$ & Half-torus tests and the reflected second test. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:rp]{p.~\pageref*{def:rp}}} \\[3pt]
+$u,t_x,I(u)$ & Array of vector shifts, shifted spins and integral with shifted differences. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:shift]{p.~\pageref*{def:shift}}} \\[3pt]
+$u_1,u_2$ & Shifts obtained by duplicating each half by reflection. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:dup]{p.~\pageref*{def:dup}}} \\[3pt]
+Gaussian domination & The shifted integral is maximal at a constant shift. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:shift]{p.~\pageref*{def:shift}}} \\[3pt]
+$(f,h),\mathcal L,\mathcal L^{-1}$ & Counting inner product, spatial Laplacian and inverse off constants. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:lap]{p.~\pageref*{def:lap}}} \\[3pt]
+$e_i,t$ & Spin coordinate unit vector and scalar shift parameter. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:lap]{p.~\pageref*{def:lap}}} \\[3pt]
+Infrared bound & Upper estimate of a zero-sum spin variance by the inverse spatial symbol. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[eq:infr]{p.~\pageref*{eq:infr}}} \\[3pt]
+$M_N$ & Mean vector of all spins on the finite torus. & \hyperref[sec:order]{\S\,\ref*{sec:order}} & \mbox{\hyperref[def:mag]{p.~\pageref*{def:mag}}} \\[3pt]
+$h,a_j,K_a$ & Logarithmic profile, its dyadic factors and the exponential comparison kernel in the slow example. & \hyperref[sec:slow]{\S\,\ref*{sec:slow}} & \mbox{\hyperref[def:slow]{p.~\pageref*{def:slow}}} \\[3pt]
+$\lambda_{K_a}$ & Symbol for the exponential kernel in the slow example. & \hyperref[sec:slow]{\S\,\ref*{sec:slow}} & \mbox{\hyperref[def:slowestimate]{p.~\pageref*{def:slowestimate}}} \\[3pt]
+$C_*$ & Uniform comparison constant with slack. & \hyperref[sec:slow]{\S\,\ref*{sec:slow}} & \mbox{\hyperref[eq:kernelcomparison]{p.~\pageref*{eq:kernelcomparison}}} \\[3pt]
+$\theta_x$ & Spin angle modulo a full turn in the rotator model. & \hyperref[sec:slow]{\S\,\ref*{sec:slow}} & \mbox{\hyperref[def:angle]{p.~\pageref*{def:angle}}} \\[3pt]
+$H,U,V$ & Coupling including temperature and two integer linear forms in the angles. & \hyperref[sec:slow]{\S\,\ref*{sec:slow}} & \mbox{\hyperref[def:coupling]{p.~\pageref*{def:coupling}}} \\[3pt]
+$\alpha,\alpha'$ & Independent uniform angle fields used in the doubling argument before tilting. & \hyperref[sec:slow]{\S\,\ref*{sec:slow}} & \mbox{\hyperref[def:doubling]{p.~\pageref*{def:doubling}}} \\[3pt]
+Ginibre inequality & Positivity of the covariance of cosines for the rotator. & \hyperref[sec:slow]{\S\,\ref*{sec:slow}} & \mbox{\hyperref[eq:gin]{p.~\pageref*{eq:gin}}} \\[3pt]
+Free limit & Limit along any exhaustion with no exterior couplings. & \hyperref[sec:slow]{\S\,\ref*{sec:slow}} & \mbox{\hyperref[def:free]{p.~\pageref*{def:free}}} \\[3pt]
+Product inequality & Lower bound on a correlation via an intermediate spin. & \hyperref[sec:slow]{\S\,\ref*{sec:slow}} & \mbox{\hyperref[eq:three]{p.~\pageref*{eq:three}}} \\[3pt]
+$H_1,H_2$ & Smaller and larger ferromagnetic interactions in the boundary comparison. & \hyperref[sec:slow]{\S\,\ref*{sec:slow}} & \mbox{\hyperref[lem:slack]{p.~\pageref*{lem:slack}}} \\[3pt]
+Strict slack & Strict coupling inequality at the displacement under test. & \hyperref[sec:slow]{\S\,\ref*{sec:slow}} & \mbox{\hyperref[lem:slack]{p.~\pageref*{lem:slack}}} \\[3pt]
+$g_1(z),t,u,p(u)$ & Smaller model's Gibbs correlation, allowed increment, variable increment and pressure. & \hyperref[sec:slow]{\S\,\ref*{sec:slow}} & \mbox{\hyperref[def:pressure]{p.~\pageref*{def:pressure}}} \\[3pt]
+$Z_x,R_x,r_x$ & Planar vector with variable length, its length and a fixed length for comparison. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:wells]{p.~\pageref*{def:wells}}} \\[3pt]
+$H_{xy},\E_0,\E_H,\E_{H,r}$ & Nonnegative couplings, independent prior, tilted law and tilted law of the fixed lengths. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:wells]{p.~\pageref*{def:wells}}} \\[3pt]
+Wells comparison & Lower estimate for vector correlations by deterministic lengths. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[eq:wells]{p.~\pageref*{eq:wells}}} \\[3pt]
+$i,j$ & Nonnegative integer powers in the moment condition. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[eq:wellmoment]{p.~\pageref*{eq:wellmoment}}} \\[3pt]
+$v_+$ & Positive part of a real number. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:positive]{p.~\pageref*{def:positive}}} \\[3pt]
+$u,v,d(\alpha)$ & Endpoints and their angle difference in the doubled system. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:anglediff]{p.~\pageref*{def:anglediff}}} \\[3pt]
+$e,\delta$ & Slope for one stage and short-range exponent needed there. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:stageT]{p.~\pageref*{def:stageT}}} \\[3pt]
+$A_j,K_A,K_{A,N}$ & Relative factors at one stage, corresponding exponential kernel and full periodization. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:stageT]{p.~\pageref*{def:stageT}}} \\[3pt]
+$m,b,L,N$ & Short and final levels and their corresponding side lengths. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:stageT]{p.~\pageref*{def:stageT}}} \\[3pt]
+$M_t,M_L,M_N$ & Mean spin on a subsquare of side $t$, either $L$ or $N$. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:windowmean]{p.~\pageref*{def:windowmean}}} \\[3pt]
+$Q,Q_e,c_e$ & Auxiliary coupling, sufficient threshold and prefactor for mean square magnetization. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[lem:hold]{p.~\pageref*{lem:hold}}} \\[3pt]
+$C_e,c'_e$ & Constants in the finite square estimates at slope $e$. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:stageconstants]{p.~\pageref*{def:stageconstants}}} \\[3pt]
+$\beta_0$ & Coupling of the nearest-neighbor state with the desired lower bound. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:torustemp]{p.~\pageref*{def:torustemp}}} \\[3pt]
+$t,p_N(u),u$ & Chosen increment, torus log partition function per site and variable increment. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:perturb]{p.~\pageref*{def:perturb}}} \\[3pt]
+$\lambda_{K_A}$ & Symbol of the auxiliary kernel for one stage. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:highmode]{p.~\pageref*{def:highmode}}} \\[3pt]
+$d,D,w,\beta$ & Old square level, side, lower bound on mean square magnetization and fixed comparison coupling. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:oldblock]{p.~\pageref*{def:oldblock}}} \\[3pt]
+$N^2$ & Number of independent blocks before coupling them. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:blocks]{p.~\pageref*{def:blocks}}} \\[3pt]
+Fold & Order of block positions along either coordinate of the cycle. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[eq:fold]{p.~\pageref*{eq:fold}}} \\[3pt]
+$u,v,k$ & Block indices and their periodic maximum distance. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:blockdist]{p.~\pageref*{def:blockdist}}} \\[3pt]
+$a_d,a_{d+j},A_b$ & Starting and later shell factors and last relative factor before freezing. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[eq:relative]{p.~\pageref*{eq:relative}}} \\[3pt]
+$c_0$ & Uniform constant in the folded kernel comparison. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[eq:embed]{p.~\pageref*{eq:embed}}} \\[3pt]
+$Z_u,Z_v$ & Vector means of the two blocks being coupled. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[eq:coarse]{p.~\pageref*{eq:coarse}}} \\[3pt]
+$w'$ & Lower bound on mean square magnetization in the larger square. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[eq:neww]{p.~\pageref*{eq:neww}}} \\[3pt]
+$l,e_l,s$ & Step, slope at that step and duration of its horizontal portion. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:stages]{p.~\pageref*{def:stages}}} \\[3pt]
+$g_{\rm per}$ & Correlation in the periodic limit for the comparison kernel. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[def:perfinal]{p.~\pageref*{def:perfinal}}} \\[3pt]
+$R_l$ & Radius selected at stage $l$ from the new side and magnetization bound. & \hyperref[sec:fold]{\S\,\ref*{sec:fold}} & \mbox{\hyperref[eq:radius]{p.~\pageref*{eq:radius}}} \\[3pt]
+$d,\alpha_e,\omega_e$ & Angle difference, amplitude and phase in the smooth test weight. & \hyperref[sec:checks]{\S\,\ref*{sec:checks}} & \mbox{\hyperref[def:trial]{p.~\pageref*{def:trial}}} \\[3pt]
+$t,\beta_e,h_e$ & Absolute half-angle sine, phase and amplitude for the open factors. & \hyperref[sec:checks]{\S\,\ref*{sec:checks}} & \mbox{\hyperref[def:factors]{p.~\pageref*{def:factors}}} \\[3pt]
+$M$ & Number of roots of unity per variable site in the rotation check. & \hyperref[sec:checks]{\S\,\ref*{sec:checks}} & \mbox{\hyperref[def:roots]{p.~\pageref*{def:roots}}} \\[3pt]
+$(k_e)_e,\prod_e k_e!$ & Edge powers and positive multiplier used for coefficient extrema. & \hyperref[sec:checks]{\S\,\ref*{sec:checks}} & \mbox{\hyperref[def:monomials]{p.~\pageref*{def:monomials}}} \\[3pt]
+$\delta_u$ & Point mass at length $u$ in the product priors. & \hyperref[sec:checks]{\S\,\ref*{sec:checks}} & \mbox{\hyperref[def:dirac]{p.~\pageref*{def:dirac}}} \\[3pt]
+$\eta_*(B)$ & Supremum of admissible decay exponents for the specified free correlation. & \hyperref[sec:open]{\S\,\ref*{sec:open}} & \mbox{\hyperref[def:best]{p.~\pageref*{def:best}}} \\[3pt]
+\bottomrule
+\end{longtable}
+\end{document}
